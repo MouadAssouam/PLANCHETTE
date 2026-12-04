@@ -1,0 +1,2198 @@
+[
+ {
+  "state": "wake-up card",
+  "what": "label call",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "border call",
+  "floor": 3,
+  "ratio": 3.2395731451445147,
+  "ink": 0.8008604293161182,
+  "bg": 0.21264584597862574,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "label cant-breathe",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "border cant-breathe",
+  "floor": 3,
+  "ratio": 3.2395731451445147,
+  "ink": 0.8008604293161182,
+  "bg": 0.21264584597862574,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "label orientation-ok",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "border orientation-ok",
+  "floor": 3,
+  "ratio": 6.013868882881296,
+  "ink": 0.3040106365122061,
+  "bg": 0.008865705822072495,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "rest",
+  "floor": 4.5,
+  "ratio": 6.78856177572404,
+  "ink": 0.4994792925586793,
+  "bg": 0.03094193007473576,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "clock",
+  "floor": 4.5,
+  "ratio": 12.707034340829951,
+  "ink": 0.8796172123918125,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "demo-banner",
+  "floor": 4.5,
+  "ratio": 7.8917655297650295,
+  "ink": 0.8796172123918125,
+  "bg": 0.06779584794880379,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "nurse-handle",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "care-control",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "orientation-clock",
+  "floor": 7,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "orientation-place",
+  "floor": 7,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "orientation-tube",
+  "floor": 7,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "orientation-hint",
+  "floor": 7,
+  "ratio": 11.12618509471067,
+  "ink": 0.6594841958923859,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "handle-notice-text",
+  "floor": 4.5,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "wake-up card",
+  "what": "the camera's sentence",
+  "floor": 4.5,
+  "ratio": 11.12618509471067,
+  "ink": 0.6594841958923859,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "rest",
+  "floor": 4.5,
+  "ratio": 5.879095499575565,
+  "ink": 0.5178729883457005,
+  "bg": 0.04659189723771242,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "clock",
+  "floor": 4.5,
+  "ratio": 12.707034340829951,
+  "ink": 0.8796172123918125,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "nurse-handle",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "care-control",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "orientation-clock",
+  "floor": 7,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "orientation-place",
+  "floor": 7,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "orientation-tube",
+  "floor": 7,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "orientation-hint",
+  "floor": 7,
+  "ratio": 11.12618509471067,
+  "ink": 0.6594841958923859,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "demo-entry .planchette-demo-entry-privacy",
+  "floor": 4.5,
+  "ratio": 11.12618509471067,
+  "ink": 0.6594841958923859,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "orientation-nurse-line",
+  "floor": 4.5,
+  "ratio": 11.12618509471067,
+  "ink": 0.6594841958923859,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "handle-notice-text",
+  "floor": 4.5,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "button \"Start camera\"",
+  "floor": 7,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "border \"Start camera\"",
+  "floor": 3,
+  "ratio": 5.749865942521105,
+  "ink": 0.31665208964193364,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "button \"English\"",
+  "floor": 7,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "border \"English\"",
+  "floor": 3,
+  "ratio": 5.749865942521105,
+  "ink": 0.31665208964193364,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "button \"Français\"",
+  "floor": 7,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "border \"Français\"",
+  "floor": 3,
+  "ratio": 5.749865942521105,
+  "ink": 0.31665208964193364,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "button \"Español\"",
+  "floor": 7,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "first screen",
+  "what": "border \"Español\"",
+  "floor": 3,
+  "ratio": 5.749865942521105,
+  "ink": 0.31665208964193364,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "camera off, nothing steering",
+  "what": "rest",
+  "floor": 4.5,
+  "ratio": 5.854106896947775,
+  "ink": 0.515459291808563,
+  "bg": 0.04659189723771242,
+  "note": ""
+ },
+ {
+  "state": "camera off, nothing steering",
+  "what": "clock",
+  "floor": 4.5,
+  "ratio": 12.707034340829951,
+  "ink": 0.8796172123918125,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "camera off, nothing steering",
+  "what": "pause",
+  "floor": 7,
+  "ratio": 12.72031857823677,
+  "ink": 0.8796172123918125,
+  "bg": 0.02308128382745831,
+  "note": ""
+ },
+ {
+  "state": "camera off, nothing steering",
+  "what": "nurse-handle",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "camera off, nothing steering",
+  "what": "care-control",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "camera off, nothing steering",
+  "what": "pause-camera .planchette-demo-entry-privacy",
+  "floor": 4.5,
+  "ratio": 11.477084344163124,
+  "ink": 0.6594841958923859,
+  "bg": 0.011817459436307683,
+  "note": ""
+ },
+ {
+  "state": "camera off, nothing steering",
+  "what": "button \"Start camera\"",
+  "floor": 7,
+  "ratio": 14.900114405120199,
+  "ink": 0.8796172123918125,
+  "bg": 0.012389937896877057,
+  "note": ""
+ },
+ {
+  "state": "camera off, nothing steering",
+  "what": "border \"Start camera\"",
+  "floor": 3,
+  "ratio": 5.817955603756958,
+  "ink": 0.31298188880518446,
+  "bg": 0.012389937896877057,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "label call",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "border call",
+  "floor": 3,
+  "ratio": 3.2395731451445147,
+  "ink": 0.8008604293161182,
+  "bg": 0.21264584597862574,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "label cant-breathe",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "border cant-breathe",
+  "floor": 3,
+  "ratio": 3.2395731451445147,
+  "ink": 0.8008604293161182,
+  "bg": 0.21264584597862574,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "label yes",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "border yes",
+  "floor": 3,
+  "ratio": 5.96302744548863,
+  "ink": 0.3040106365122061,
+  "bg": 0.009367601398520355,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "label no",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "border no",
+  "floor": 3,
+  "ratio": 5.796009343349693,
+  "ink": 0.3040106365122061,
+  "bg": 0.011078341241529538,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "rest",
+  "floor": 4.5,
+  "ratio": 7.110904488968185,
+  "ink": 0.4994792925586793,
+  "bg": 0.027272770772148354,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "clock",
+  "floor": 4.5,
+  "ratio": 12.707034340829951,
+  "ink": 0.8796172123918125,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "visitor-hint",
+  "floor": 4.5,
+  "ratio": 9.698013248146346,
+  "ink": 0.6594841958923859,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "demo-banner",
+  "floor": 4.5,
+  "ratio": 7.8917655297650295,
+  "ink": 0.8796172123918125,
+  "bg": 0.06779584794880379,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "nurse-handle",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "level 1, at rest",
+  "what": "care-control",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "level 1, charging NO",
+  "what": "Charge_Ring arc vs the plaque it runs on",
+  "floor": 3,
+  "ratio": 12.85747847772926,
+  "ink": 0.7131050981771643,
+  "bg": 0.00935106945727784,
+  "note": "2682 amber pixels"
+ },
+ {
+  "state": "level 1, charging NO",
+  "what": "label no on its plaque while the plaque charges",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": "warmed background"
+ },
+ {
+  "state": "level 1, charging NO",
+  "what": "pointer ember vs what is under the glass",
+  "floor": 3,
+  "ratio": 14.542119215865437,
+  "ink": 0.7824343545430668,
+  "bg": 0.007242987915742143,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label call",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border call",
+  "floor": 3,
+  "ratio": 3.2395731451445147,
+  "ink": 0.8008604293161182,
+  "bg": 0.21264584597862574,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label cant-breathe",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border cant-breathe",
+  "floor": 3,
+  "ratio": 3.2395731451445147,
+  "ink": 0.8008604293161182,
+  "bg": 0.21264584597862574,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label yes",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border yes",
+  "floor": 3,
+  "ratio": 5.96302744548863,
+  "ink": 0.3040106365122061,
+  "bg": 0.009367601398520355,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label no",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border no",
+  "floor": 3,
+  "ratio": 5.796009343349693,
+  "ink": 0.3040106365122061,
+  "bg": 0.011078341241529538,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label more",
+  "floor": 7,
+  "ratio": 16.101922496488083,
+  "ink": 0.8796172123918125,
+  "bg": 0.007733305609598302,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border more",
+  "floor": 3,
+  "ratio": 5.531755981974437,
+  "ink": 0.3040106365122061,
+  "bg": 0.013996068818973802,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label back",
+  "floor": 7,
+  "ratio": 16.101922496488083,
+  "ink": 0.8796172123918125,
+  "bg": 0.007733305609598302,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border back",
+  "floor": 3,
+  "ratio": 5.045539939976274,
+  "ink": 0.3040106365122061,
+  "bg": 0.020163082786709786,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label mouth-dry",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border mouth-dry",
+  "floor": 3,
+  "ratio": 4.685665929915163,
+  "ink": 0.3040106365122061,
+  "bg": 0.025551830157600604,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label pain",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border pain",
+  "floor": 3,
+  "ratio": 4.626581937453501,
+  "ink": 0.3040106365122061,
+  "bg": 0.026516668525070085,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label suction",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border suction",
+  "floor": 3,
+  "ratio": 6.101272931672475,
+  "ink": 0.31211707354550233,
+  "bg": 0.00935106945727784,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label move-me",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border move-me",
+  "floor": 3,
+  "ratio": 6.040557921304862,
+  "ink": 0.31211707354550233,
+  "bg": 0.009947620445509925,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label too-hot",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border too-hot",
+  "floor": 3,
+  "ratio": 5.343906687106889,
+  "ink": 0.3040106365122061,
+  "bg": 0.016245662067101343,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label too-cold",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border too-cold",
+  "floor": 3,
+  "ratio": 5.60227348207636,
+  "ink": 0.31211707354550233,
+  "bg": 0.014637521660454818,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label toilet",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border toilet",
+  "floor": 3,
+  "ratio": 5.213470031995171,
+  "ink": 0.3040106365122061,
+  "bg": 0.017903073066429003,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "label lights",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "border lights",
+  "floor": 3,
+  "ratio": 5.712053121640435,
+  "ink": 0.31211707354550233,
+  "bg": 0.013395256632611029,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "rest",
+  "floor": 4.5,
+  "ratio": 7.110904488968185,
+  "ink": 0.4994792925586793,
+  "bg": 0.027272770772148354,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "clock",
+  "floor": 4.5,
+  "ratio": 12.707034340829951,
+  "ink": 0.8796172123918125,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "visitor-hint",
+  "floor": 4.5,
+  "ratio": 9.698013248146346,
+  "ink": 0.6594841958923859,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "demo-banner",
+  "floor": 4.5,
+  "ratio": 7.8917655297650295,
+  "ink": 0.8796172123918125,
+  "bg": 0.06779584794880379,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "nurse-handle",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "level 2, at rest",
+  "what": "care-control",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "level 2, charging MOUTH-DRY",
+  "what": "Charge_Ring arc vs the plaque it runs on",
+  "floor": 3,
+  "ratio": 12.85747847772926,
+  "ink": 0.7131050981771643,
+  "bg": 0.00935106945727784,
+  "note": "2217 amber pixels"
+ },
+ {
+  "state": "level 2, charging MOUTH-DRY",
+  "what": "label mouth-dry on its plaque while the plaque charges",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": "warmed background"
+ },
+ {
+  "state": "level 2, charging MOUTH-DRY",
+  "what": "pointer ember vs what is under the glass",
+  "floor": 3,
+  "ratio": 12.788767878486778,
+  "ink": 0.6820672851254499,
+  "bg": 0.007242987915742143,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label call",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "border call",
+  "floor": 3,
+  "ratio": 3.2395731451445147,
+  "ink": 0.8008604293161182,
+  "bg": 0.21264584597862574,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label cant-breathe",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "border cant-breathe",
+  "floor": 3,
+  "ratio": 3.2395731451445147,
+  "ink": 0.8008604293161182,
+  "bg": 0.21264584597862574,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label yes",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "border yes",
+  "floor": 3,
+  "ratio": 5.96302744548863,
+  "ink": 0.3040106365122061,
+  "bg": 0.009367601398520355,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label no",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "border no",
+  "floor": 3,
+  "ratio": 5.796009343349693,
+  "ink": 0.3040106365122061,
+  "bg": 0.011078341241529538,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label speak",
+  "floor": 7,
+  "ratio": 15.993953336655208,
+  "ink": 0.8796172123918125,
+  "bg": 0.008123041428494121,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "border speak",
+  "floor": 3,
+  "ratio": 5.017228772156178,
+  "ink": 0.31211707354550233,
+  "bg": 0.022174718353510658,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-a",
+  "floor": 7,
+  "ratio": 16.621798923079982,
+  "ink": 0.8796172123918125,
+  "bg": 0.005927593438818744,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-b",
+  "floor": 7,
+  "ratio": 16.752131501997628,
+  "ink": 0.8796172123918125,
+  "bg": 0.005492473437243445,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-c",
+  "floor": 7,
+  "ratio": 17.045100549507975,
+  "ink": 0.8796172123918125,
+  "bg": 0.0045386757732354295,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-d",
+  "floor": 7,
+  "ratio": 17.152106510904787,
+  "ink": 0.8796172123918125,
+  "bg": 0.004198428152296634,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-e",
+  "floor": 7,
+  "ratio": 17.107374041036532,
+  "ink": 0.8796172123918125,
+  "bg": 0.0043401465451027915,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-f",
+  "floor": 7,
+  "ratio": 16.91482513788406,
+  "ink": 0.8796172123918125,
+  "bg": 0.0049587243624383045,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-g",
+  "floor": 7,
+  "ratio": 16.766806101719734,
+  "ink": 0.8796172123918125,
+  "bg": 0.005443905461306898,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-h",
+  "floor": 7,
+  "ratio": 16.80070629070638,
+  "ink": 0.8796172123918125,
+  "bg": 0.005332031660243201,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-i",
+  "floor": 7,
+  "ratio": 17.119769343175324,
+  "ink": 0.8796172123918125,
+  "bg": 0.004300802409022984,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-j",
+  "floor": 7,
+  "ratio": 17.03328114544446,
+  "ink": 0.8796172123918125,
+  "bg": 0.004576520193259296,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-k",
+  "floor": 7,
+  "ratio": 16.7892768077083,
+  "ink": 0.8796172123918125,
+  "bg": 0.005369699543282662,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-l",
+  "floor": 7,
+  "ratio": 16.474270916918325,
+  "ink": 0.8796172123918125,
+  "bg": 0.006428428127713864,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-m",
+  "floor": 7,
+  "ratio": 16.48910704770318,
+  "ink": 0.8796172123918125,
+  "bg": 0.006377656455405313,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-n",
+  "floor": 7,
+  "ratio": 16.247137496322733,
+  "ink": 0.8796172123918125,
+  "bg": 0.007217292129288356,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-o",
+  "floor": 7,
+  "ratio": 16.127749223093975,
+  "ink": 0.8796172123918125,
+  "bg": 0.007640852392512161,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-p",
+  "floor": 7,
+  "ratio": 17.119769343175324,
+  "ink": 0.8796172123918125,
+  "bg": 0.004300802409022984,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-q",
+  "floor": 7,
+  "ratio": 16.7549164682596,
+  "ink": 0.8796172123918125,
+  "bg": 0.005483249597386705,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-r",
+  "floor": 7,
+  "ratio": 15.983867104614717,
+  "ink": 0.8796172123918125,
+  "bg": 0.008159718565441643,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-s",
+  "floor": 7,
+  "ratio": 15.968890083155264,
+  "ink": 0.8796172123918125,
+  "bg": 0.008214265835069927,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-t",
+  "floor": 7,
+  "ratio": 16.076519984369767,
+  "ink": 0.8796172123918125,
+  "bg": 0.007824530016174105,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-u",
+  "floor": 7,
+  "ratio": 17.04114520823121,
+  "ink": 0.8796172123918125,
+  "bg": 0.004551334492636621,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-v",
+  "floor": 7,
+  "ratio": 17.288537733408845,
+  "ink": 0.8796172123918125,
+  "bg": 0.0037707252473640164,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-w",
+  "floor": 7,
+  "ratio": 17.144402281354253,
+  "ink": 0.8796172123918125,
+  "bg": 0.004222783456430949,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-x",
+  "floor": 7,
+  "ratio": 17.133833311982595,
+  "ink": 0.8796172123918125,
+  "bg": 0.004256230667405991,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-y",
+  "floor": 7,
+  "ratio": 17.34930069266108,
+  "ink": 0.8796172123918125,
+  "bg": 0.003582402476028868,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label letter-z",
+  "floor": 7,
+  "ratio": 17.26781476079509,
+  "ink": 0.8796172123918125,
+  "bg": 0.0038352550840664986,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label space",
+  "floor": 7,
+  "ratio": 15.977389459445202,
+  "ink": 0.8796172123918125,
+  "bg": 0.008183298013196984,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "border space",
+  "floor": 3,
+  "ratio": 4.821593377244649,
+  "ink": 0.29921078347579566,
+  "bg": 0.022426427563113152,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label delete",
+  "floor": 7,
+  "ratio": 15.993953336655208,
+  "ink": 0.8796172123918125,
+  "bg": 0.008123041428494121,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "border delete",
+  "floor": 3,
+  "ratio": 4.737732760258799,
+  "ink": 0.3088571456367498,
+  "bg": 0.02574448872400037,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "label suggest-0",
+  "floor": 7,
+  "ratio": 15.977389459445202,
+  "ink": 0.8796172123918125,
+  "bg": 0.008183298013196984,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "border suggest-0",
+  "floor": 3,
+  "ratio": 4.637898460225121,
+  "ink": 0.29921078347579566,
+  "bg": 0.0252950472009353,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "rest",
+  "floor": 4.5,
+  "ratio": 6.78856177572404,
+  "ink": 0.4994792925586793,
+  "bg": 0.03094193007473576,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "clock",
+  "floor": 4.5,
+  "ratio": 12.707034340829951,
+  "ink": 0.8796172123918125,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "visitor-hint",
+  "floor": 4.5,
+  "ratio": 9.698013248146346,
+  "ink": 0.6594841958923859,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "demo-banner",
+  "floor": 4.5,
+  "ratio": 7.8917655297650295,
+  "ink": 0.8796172123918125,
+  "bg": 0.06779584794880379,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "nurse-handle",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "level 3, at rest",
+  "what": "care-control",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "level 3, charging LETTER-I",
+  "what": "Charge_Ring arc vs the plaque it runs on",
+  "floor": 3,
+  "ratio": 13.861069811278805,
+  "ink": 0.6971086815996914,
+  "bg": 0.0038997849207689818,
+  "note": "286 amber pixels"
+ },
+ {
+  "state": "level 3, charging LETTER-I",
+  "what": "label letter-i on its plaque while the plaque charges",
+  "floor": 7,
+  "ratio": 17.119769343175324,
+  "ink": 0.8796172123918125,
+  "bg": 0.004300802409022984,
+  "note": "warmed background"
+ },
+ {
+  "state": "level 3, charging LETTER-I",
+  "what": "pointer ember vs what is under the glass",
+  "floor": 3,
+  "ratio": 14.9835150811801,
+  "ink": 0.7528527355854404,
+  "bg": 0.003582402476028868,
+  "note": ""
+ },
+ {
+  "state": "confirm cue",
+  "what": "selected-cue outline vs the wood around it",
+  "floor": 3,
+  "ratio": 8.795862212243279,
+  "ink": 0.04673416986134399,
+  "bg": 0.8008604293161182,
+  "note": ""
+ },
+ {
+  "state": "confirm cue",
+  "what": "label confirm-call",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "confirm cue",
+  "what": "border confirm-call vs the plaque inside it",
+  "floor": 3,
+  "ratio": 3.2433663722578228,
+  "ink": 0.8008604293161182,
+  "bg": 0.212338672742606,
+  "note": "its outside is the selected outline, the same ivory"
+ },
+ {
+  "state": "strip",
+  "what": "rest",
+  "floor": 4.5,
+  "ratio": 6.78856177572404,
+  "ink": 0.4994792925586793,
+  "bg": 0.03094193007473576,
+  "note": ""
+ },
+ {
+  "state": "strip",
+  "what": "clock",
+  "floor": 4.5,
+  "ratio": 12.707034340829951,
+  "ink": 0.8796172123918125,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "strip",
+  "what": "visitor-hint",
+  "floor": 4.5,
+  "ratio": 9.698013248146346,
+  "ink": 0.6594841958923859,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "strip",
+  "what": "demo-banner",
+  "floor": 4.5,
+  "ratio": 7.8917655297650295,
+  "ink": 0.8796172123918125,
+  "bg": 0.06779584794880379,
+  "note": ""
+ },
+ {
+  "state": "strip",
+  "what": "strip",
+  "floor": 7,
+  "ratio": 12.846576202074104,
+  "ink": 0.8796172123918125,
+  "bg": 0.022363032590872276,
+  "note": ""
+ },
+ {
+  "state": "strip",
+  "what": "nurse-handle",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "strip",
+  "what": "care-control",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "strip",
+  "what": "notices",
+  "floor": 4.5,
+  "ratio": 9.649299183171467,
+  "ink": 0.8796172123918125,
+  "bg": 0.046340386461752564,
+  "note": ""
+ },
+ {
+  "state": "paused for care",
+  "what": "rest",
+  "floor": 4.5,
+  "ratio": 6.78856177572404,
+  "ink": 0.4994792925586793,
+  "bg": 0.03094193007473576,
+  "note": ""
+ },
+ {
+  "state": "paused for care",
+  "what": "clock",
+  "floor": 4.5,
+  "ratio": 12.707034340829951,
+  "ink": 0.8796172123918125,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "paused for care",
+  "what": "demo-banner",
+  "floor": 4.5,
+  "ratio": 7.8917655297650295,
+  "ink": 0.8796172123918125,
+  "bg": 0.06779584794880379,
+  "note": ""
+ },
+ {
+  "state": "paused for care",
+  "what": "strip",
+  "floor": 7,
+  "ratio": 14.07237393326171,
+  "ink": 0.8796172123918125,
+  "bg": 0.016059729282388732,
+  "note": ""
+ },
+ {
+  "state": "paused for care",
+  "what": "pause",
+  "floor": 7,
+  "ratio": 12.72031857823677,
+  "ink": 0.8796172123918125,
+  "bg": 0.02308128382745831,
+  "note": ""
+ },
+ {
+  "state": "paused for care",
+  "what": "nurse-handle",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "paused for care",
+  "what": "care-control",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "paused for care",
+  "what": "notices",
+  "floor": 4.5,
+  "ratio": 9.188535514805151,
+  "ink": 0.6594841958923859,
+  "bg": 0.02721406689338252,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "label call",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "border call",
+  "floor": 3,
+  "ratio": 3.2395731451445147,
+  "ink": 0.8008604293161182,
+  "bg": 0.21264584597862574,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "label cant-breathe",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "border cant-breathe",
+  "floor": 3,
+  "ratio": 3.2395731451445147,
+  "ink": 0.8008604293161182,
+  "bg": 0.21264584597862574,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "label yes",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "border yes",
+  "floor": 3,
+  "ratio": 5.96302744548863,
+  "ink": 0.3040106365122061,
+  "bg": 0.009367601398520355,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "label no",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "border no",
+  "floor": 3,
+  "ratio": 5.796009343349693,
+  "ink": 0.3040106365122061,
+  "bg": 0.011078341241529538,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "rest",
+  "floor": 4.5,
+  "ratio": 6.78856177572404,
+  "ink": 0.4994792925586793,
+  "bg": 0.03094193007473576,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "clock",
+  "floor": 4.5,
+  "ratio": 12.707034340829951,
+  "ink": 0.8796172123918125,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "visitor-hint",
+  "floor": 4.5,
+  "ratio": 9.698013248146346,
+  "ink": 0.6594841958923859,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "demo-banner",
+  "floor": 4.5,
+  "ratio": 7.8917655297650295,
+  "ink": 0.8796172123918125,
+  "bg": 0.06779584794880379,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "strip",
+  "floor": 7,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "nurse-handle",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "care-control",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "alert-name",
+  "floor": 7,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "alert .planchette-detail",
+  "floor": 7,
+  "ratio": 14.578327793885208,
+  "ink": 0.8796172123918125,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "alert",
+  "what": "border Alert_Panel vs the glass around it",
+  "floor": 3,
+  "ratio": 6.740268104508409,
+  "ink": 0.6820672851254499,
+  "bg": 0.058611003861372676,
+  "note": ""
+ },
+ {
+  "state": "night, asleep",
+  "what": "label wake",
+  "floor": 7,
+  "ratio": 8.058845860328704,
+  "ink": 0.3705750849392075,
+  "bg": 0.0021880046136101496,
+  "note": ""
+ },
+ {
+  "state": "night, asleep",
+  "what": "border wake",
+  "floor": 3,
+  "ratio": 3.706441466774965,
+  "ink": 0.15246055890269322,
+  "bg": 0.004623973079725286,
+  "note": ""
+ },
+ {
+  "state": "night, asleep",
+  "what": "rest",
+  "floor": 4.5,
+  "ratio": 4.851470091128779,
+  "ink": 0.22896900680475776,
+  "bg": 0.007501953338817918,
+  "note": ""
+ },
+ {
+  "state": "night, asleep",
+  "what": "clock",
+  "floor": 4.5,
+  "ratio": 7.153980102979494,
+  "ink": 0.3705750849392075,
+  "bg": 0.008788964867828764,
+  "note": ""
+ },
+ {
+  "state": "night, asleep",
+  "what": "demo-banner",
+  "floor": 4.5,
+  "ratio": 7.7397278843583655,
+  "ink": 0.3705750849392075,
+  "bg": 0.004339776697985776,
+  "note": ""
+ },
+ {
+  "state": "night, asleep",
+  "what": "nurse-handle",
+  "floor": 7,
+  "ratio": 7.6026634853968,
+  "ink": 0.3705750849392075,
+  "bg": 0.0053194397919950395,
+  "note": ""
+ },
+ {
+  "state": "night, asleep",
+  "what": "care-control",
+  "floor": 7,
+  "ratio": 7.6026634853968,
+  "ink": 0.3705750849392075,
+  "bg": 0.0053194397919950395,
+  "note": ""
+ },
+ {
+  "state": "night, asleep",
+  "what": "handle-notice-text",
+  "floor": 4.5,
+  "ratio": 7.7397278843583655,
+  "ink": 0.3705750849392075,
+  "bg": 0.004339776697985776,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "rest",
+  "floor": 4.5,
+  "ratio": 5.294333205693657,
+  "ink": 0.515459291808563,
+  "bg": 0.0568046286169624,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "clock",
+  "floor": 4.5,
+  "ratio": 12.707034340829951,
+  "ink": 0.8796172123918125,
+  "bg": 0.023157684748264802,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "demo-banner",
+  "floor": 4.5,
+  "ratio": 7.8917655297650295,
+  "ink": 0.8796172123918125,
+  "bg": 0.06779584794880379,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "pause",
+  "floor": 7,
+  "ratio": 12.875501989689276,
+  "ink": 0.8796172123918125,
+  "bg": 0.022200463573090308,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "camera-sign",
+  "floor": 7,
+  "ratio": 13.552254032165209,
+  "ink": 0.8796172123918125,
+  "bg": 0.018595025608687615,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "nurse-handle",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "care-control",
+  "floor": 7,
+  "ratio": 14.215170340480093,
+  "ink": 0.8796172123918125,
+  "bg": 0.015396135967823818,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "label call",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "border call",
+  "floor": 3,
+  "ratio": 3.2395731451445147,
+  "ink": 0.8008604293161182,
+  "bg": 0.21264584597862574,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "label cant-breathe",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "border cant-breathe",
+  "floor": 3,
+  "ratio": 3.2395731451445147,
+  "ink": 0.8008604293161182,
+  "bg": 0.21264584597862574,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "label yes",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "border yes",
+  "floor": 3,
+  "ratio": 5.96302744548863,
+  "ink": 0.3040106365122061,
+  "bg": 0.009367601398520355,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "label no",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "camera on",
+  "what": "border no",
+  "floor": 3,
+  "ratio": 5.796009343349693,
+  "ink": 0.3040106365122061,
+  "bg": 0.011078341241529538,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Stop camera\"",
+  "floor": 7,
+  "ratio": 14.413037063529835,
+  "ink": 0.8796172123918125,
+  "bg": 0.014498357167489585,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "line \"The camera only follows head movement. Nothi\"",
+  "floor": 4.5,
+  "ratio": 11.12618509471067,
+  "ink": 0.6594841958923859,
+  "bg": 0.013767067494650155,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Choose camera\"",
+  "floor": 7,
+  "ratio": 14.600878935227508,
+  "ink": 0.8796172123918125,
+  "bg": 0.013668578892803979,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Adjust camera\"",
+  "floor": 7,
+  "ratio": 14.600878935227508,
+  "ink": 0.8796172123918125,
+  "bg": 0.013668578892803979,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Calibrate\"",
+  "floor": 7,
+  "ratio": 14.600878935227508,
+  "ink": 0.8796172123918125,
+  "bg": 0.013668578892803979,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Skip calibration\"",
+  "floor": 7,
+  "ratio": 14.600878935227508,
+  "ink": 0.8796172123918125,
+  "bg": 0.013668578892803979,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Recalibrate\"",
+  "floor": 7,
+  "ratio": 14.600878935227508,
+  "ink": 0.8796172123918125,
+  "bg": 0.013668578892803979,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Level 1\"",
+  "floor": 7,
+  "ratio": 14.742191054436477,
+  "ink": 0.8796172123918125,
+  "bg": 0.0130582800724222,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Level 2\"",
+  "floor": 7,
+  "ratio": 14.742191054436477,
+  "ink": 0.8796172123918125,
+  "bg": 0.0130582800724222,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Level 3\"",
+  "floor": 7,
+  "ratio": 14.742191054436477,
+  "ink": 0.8796172123918125,
+  "bg": 0.0130582800724222,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Mouse mode\"",
+  "floor": 7,
+  "ratio": 14.742191054436477,
+  "ink": 0.8796172123918125,
+  "bg": 0.0130582800724222,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Demo pointer\"",
+  "floor": 7,
+  "ratio": 14.742191054436477,
+  "ink": 0.8796172123918125,
+  "bg": 0.0130582800724222,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Pause for care\"",
+  "floor": 7,
+  "ratio": 14.742191054436477,
+  "ink": 0.8796172123918125,
+  "bg": 0.0130582800724222,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Test sound\"",
+  "floor": 7,
+  "ratio": 14.742191054436477,
+  "ink": 0.8796172123918125,
+  "bg": 0.0130582800724222,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"Pain recheck\"",
+  "floor": 7,
+  "ratio": 14.742191054436477,
+  "ink": 0.8796172123918125,
+  "bg": 0.0130582800724222,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"fatigue\"",
+  "floor": 7,
+  "ratio": 14.413037063529835,
+  "ink": 0.8796172123918125,
+  "bg": 0.014498357167489585,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"slow-drift\"",
+  "floor": 7,
+  "ratio": 14.600878935227508,
+  "ink": 0.8796172123918125,
+  "bg": 0.013668578892803979,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"small-range\"",
+  "floor": 7,
+  "ratio": 14.619200225041684,
+  "ink": 0.8796172123918125,
+  "bg": 0.013588787216926005,
+  "note": ""
+ },
+ {
+  "state": "nurse drawer",
+  "what": "button \"tremor\"",
+  "floor": 7,
+  "ratio": 14.742191054436477,
+  "ink": 0.8796172123918125,
+  "bg": 0.0130582800724222,
+  "note": ""
+ },
+ {
+  "state": "costume: locket",
+  "what": "demo-banner",
+  "floor": 4.5,
+  "ratio": 5.6925106085342385,
+  "ink": 0.8796172123918125,
+  "bg": 0.11330531048956256,
+  "note": ""
+ },
+ {
+  "state": "costume: locket",
+  "what": "rest",
+  "floor": 4.5,
+  "ratio": 6.262914441571712,
+  "ink": 0.28739332548264074,
+  "bg": 0.003871616582066868,
+  "note": ""
+ },
+ {
+  "state": "costume: locket",
+  "what": "candle-mirror-label",
+  "floor": 4.5,
+  "ratio": 9.53726204626902,
+  "ink": 0.5533226418367557,
+  "bg": 0.013259522377575411,
+  "note": ""
+ },
+ {
+  "state": "costume: locket, clouded",
+  "what": "rest",
+  "floor": 4.5,
+  "ratio": 9.517544279801763,
+  "ink": 0.4994792925586793,
+  "bg": 0.007733305609598302,
+  "note": ""
+ },
+ {
+  "state": "costume: locket, clouded",
+  "what": "candle-mirror-label",
+  "floor": 4.5,
+  "ratio": 14.71920162961981,
+  "ink": 0.8796172123918125,
+  "bg": 0.013156768674268376,
+  "note": ""
+ },
+ {
+  "state": "costume: locket, clouded",
+  "what": "candle-mirror-cloud",
+  "floor": 7,
+  "ratio": 16.101922496488083,
+  "ink": 0.8796172123918125,
+  "bg": 0.007733305609598302,
+  "note": ""
+ },
+ {
+  "state": "costume: mirror, clouded",
+  "what": "demo-banner",
+  "floor": 4.5,
+  "ratio": 5.6925106085342385,
+  "ink": 0.8796172123918125,
+  "bg": 0.11330531048956256,
+  "note": ""
+ },
+ {
+  "state": "costume: mirror, clouded",
+  "what": "visitor-hint",
+  "floor": 4.5,
+  "ratio": 12.380235266555172,
+  "ink": 0.8796172123918125,
+  "bg": 0.02508881635740357,
+  "note": ""
+ },
+ {
+  "state": "costume: mirror, clouded",
+  "what": "candle-mirror-label",
+  "floor": 4.5,
+  "ratio": 13.437717957614367,
+  "ink": 0.8796172123918125,
+  "bg": 0.01917969370424633,
+  "note": ""
+ },
+ {
+  "state": "costume: mirror, clouded",
+  "what": "candle-mirror-cloud",
+  "floor": 7,
+  "ratio": 14.881956216538986,
+  "ink": 0.8796172123918125,
+  "bg": 0.01246606285258971,
+  "note": ""
+ },
+ {
+  "state": "costume: mist on (calibrating=true (forced)), pool on CALL",
+  "what": "label call",
+  "floor": 7,
+  "ratio": 14.605956347003868,
+  "ink": 0.8009039808133355,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "costume: mist on (calibrating=true (forced)), pool on CALL",
+  "what": "label cant-breathe",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "costume: mist on (calibrating=true (forced)), pool on CALL",
+  "what": "label yes",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "costume: mist on (calibrating=true (forced)), pool on CALL",
+  "what": "label no",
+  "floor": 7,
+  "ratio": 15.957086498337652,
+  "ink": 0.8796172123918125,
+  "bg": 0.008257327394236813,
+  "note": ""
+ },
+ {
+  "state": "costume: mist on (calibrating=true (forced))",
+  "what": "demo-banner",
+  "floor": 4.5,
+  "ratio": 5.6925106085342385,
+  "ink": 0.8796172123918125,
+  "bg": 0.11330531048956256,
+  "note": ""
+ },
+ {
+  "state": "costume: mist on (calibrating=true (forced))",
+  "what": "visitor-hint",
+  "floor": 4.5,
+  "ratio": 12.33498317547371,
+  "ink": 0.8796172123918125,
+  "bg": 0.02536428701744959,
+  "note": ""
+ }
+]

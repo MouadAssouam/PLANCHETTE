@@ -1,0 +1,16 @@
+rules.txt
+node_modules/
+dist/
+# Recorded head-movement clips for end-to-end tests. Never commit face video.
+e2e/clips/
+
+# Scratch output: run logs and probe files. Never commit.
+.scratch/
+
+# Playwright test results and reports.
+test-results/
+playwright-report/
+
+
+# The MediaPipe WASM runtime is copied from node_modules by scripts/copy-wasm.mjs.
+public/models/wasm/

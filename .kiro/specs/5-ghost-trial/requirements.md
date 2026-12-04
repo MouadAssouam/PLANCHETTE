@@ -1,0 +1,30 @@
+# Requirements: ghost-trial (spec 5)
+
+A trial of 10,000 simulated patients. Each patient has their own rendered 3D face, light, camera and head movement, and the **real** self-hosted face landmarker looks at every frame. The board is then run on what the tracker reported. This spec is separate from demo-head.
+
+PLANCHETTE is a prototype. It is not a medical device. The trial uses drawn faces, not people. Every range below is an assumption (TUNE). No source is cited for any range, because none was found.
+
+IDs here (GT-n) are this spec's own. Rule IDs such as SAF-2 refer to `.kiro/steering/safety.md`. If this file and clinical-context.md disagree, clinical-context.md wins.
+
+## Requirements
+
+- GT-1 The face renderer SHALL draw a head by ray-marched signed distance functions in one fragment shader (WebGL2, no three.js), at a given yaw, pitch and roll in `poseFromMatrix`'s conventions. The drawn angles are the ground truth.
+- GT-2 The renderer and everything under `src/sim/face3d/` SHALL stay out of the patient bundle. Only the `?trial=<seed>` replay and the dev pages load it, by dynamic import.
+- GT-3 A property test SHALL show that the rotation a head is drawn with, passed to `poseFromMatrix`, gives the drawn pose back within 0.1°.
+- GT-4 Before any trial, a gate SHALL run the real `face_landmarker.task` with the exact options of `src/tracking/landmarker.dom.ts` (VIDEO mode) on rendered frames in headed Chromium, and report which delegate ran. A plain face at rest in daylight SHALL be found in at least 99% of frames and read within 3° of the drawn yaw and pitch once the rest offset is removed. What it took to pass SHALL be written down.
+- GT-5 Patient *n* SHALL use seed *n* for everything, so any patient can be replayed: face, skin tone (even steps, very light to very dark), hair, glasses, ICU item (nasal cannula, taped breathing tube at the mouth, taped feeding tube at the nose, none), light, camera (distance, angle, frame rate, noise, blur) and a Ghost_Profile drawn from wide ranges.
+- GT-6 The camera pass SHALL render, for every patient, the calibration sweep, a call attempt on every Level, 20 aims at random Targets, a doze when the patient dozes, a face-out gap when the patient has one, and 10 s of rest. Every frame SHALL go through the real landmarker, `poseFromMatrix` and the tracker.
+- GT-7 The camera pass SHALL save per-frame tracker output (angles and tracker flags, never an image) to `.scratch/trial/` in the pose-trace format, and SHALL resume where it stopped with `--resume`. It SHALL NOT run fewer than 10,000 patients.
+- GT-8 The board SHALL be run on each saved trace, with the calibration measured on that trace, and each patient's own tracker error SHALL be measured against the drawn pose: offset by angle, jitter, frames lost while the face was in view, jumps and lag.
+- GT-9 The long runs (a 10-minute Active_Use_Run, a 30-minute Rest_Run and call attempts, on every Level) SHALL run at pose level with that patient's own measured tracker error added. No invented error.
+- GT-10 The fast path SHALL be checked against the camera pass by running the camera-pass calls through both. IF they disagree for more than 2% of patients (TUNE), THEN the error model SHALL be fixed before the long runs are trusted.
+- GT-11 The trial SHALL report, per Level and overall: false alarms that passed confirmation (must be 0, each listed with its seed), failed calls (within 10 s and 60 s; the slowest 5% and 1% of call times), wrong words spoken while aiming per hour, selections at rest per hour, alerts started without a confirm (SAF-2), reach rate, and the level check (recommendations too high and too low).
+- GT-12 The trial SHALL report tracker results (face found while in view, angle error median and 95th percentile) by skin tone, light, glasses, ICU item, camera angle and distance, and SHALL compare every measure across skin tones. A group that does worse SHALL be a headline finding, never averaged away. Results SHALL be maps against each factor, not only an average.
+- GT-13 Every false alarm and failed call SHALL become a regression test from its seed, with the cause fixed and a row added to `docs/evidence/counterexamples.md`. No safety property is weakened, and no patient's face, light or camera is changed to make a result pass.
+- GT-14 WHEN the level check is wrong for a group, the recommended Level SHALL also use what calibration measures (tremor, drift, frames lost). Before and after SHALL be shown.
+- GT-15 IF the tracker cannot see a group, THEN the report SHALL say so plainly. IF setup can notice that the face is found too rarely, THEN setup SHALL tell the nurse in plain words what to change (more light, camera closer or straight on), with a test.
+- GT-16 `npm run trial` SHALL run the trial with `--n`, `--workers` and `--resume`, and SHALL stay out of `check:task` and the task gate.
+- GT-17 The trial SHALL write `docs/experiments/ghost-trial.md` (tables, maps, worst cases with seeds and replay links, and a "What this does not show" section) and `docs/experiments/ghost-trial.csv` (one row per patient). No rendered frame is kept, except one contact sheet of 24 synthetic faces.
+- GT-18 In a Demo_Session, `?trial=<seed>` SHALL replay that patient's camera pass: their 3D face where the live preview goes, mirrored like it, labelled "Simulated patient <seed>. No camera.", with the board moving on the saved trace's pose. It SHALL run at 30 fps at most, pause while the tab is hidden, never flash, and never cover a Target, the alert or a safety text. It SHALL NOT make the patient bundle exceed its 150 KB budget.
+- GT-19 A dev-only pose recorder page, absent from the production build, SHALL save only head angles and tracker flags per frame to a JSON file: no video, no image. The replay mode SHALL feed a recorded trace through the board exactly as it feeds a camera-pass trace.
+- GT-20 `ghost-trial.md` SHALL say what the trial does not show: rendered faces are not real faces, the ranges are assumed, and the real tracker only ever saw rendered faces.

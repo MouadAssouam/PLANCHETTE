@@ -1,0 +1,1453 @@
+/*
+ * Candlelight, the Breathing Window (spec candlelight-costume, the repaint the user chose): a windowpane at night that
+ * seems to breathe. Frost crystals form wherever the pane is cold and nothing warm shines from inside — in the gutters
+ * between the Targets, along the frame, at the corners — and stop exactly where a letter shines through: each letter is
+ * a warm point behind the glass, and the frost cannot form where one lands (CND-32; the renderer builds the frost's mask
+ * from the live layout). The planchette is a warm amber-glass heart, the one warm object: wherever it rests its warmth
+ * thaws a circle of the frost, and the aimed letter shows through it, brighter. A pool of thaw-light follows it. Each
+ * chosen letter is etched onto a leaded strip of panes at the bottom edge. The two candles stand on the sill inside.
+ * While the board speaks the flames lean toward the strip; at rest the room goes quiet: the moon outside brightens,
+ * the candles burn low, and the frost holds still. The room lamp's glow hangs in the glass where the walnut board
+ * engraved a sun; the rims and rail are pewter — there is no gold anywhere.
+ *
+ * What does not change, by rule:
+ * - Every colour is a custom property of src/skins/tokens.ts, which board.dom.ts writes on the board root. This file
+ *   holds no hex value and no size or position of a Target (structure.md, LAY-1); the only geometry here is the
+ *   ornament's own.
+ * - The words are Ward's words in Ward's heavy sans-serif: no decorative font, ever (accessibility.md).
+ * - Nothing shows a face, a figure, a spirit or anything frightening (tone.md, SKN-4, clinical-context.md).
+ * - Nothing moves quickly and nothing flashes (ATT-2). The decorative motions are: the candle glow breathing over 6 s,
+ *   the pool following the planchette over 600 ms and the thaw it makes in the frost with it, the slip fading in over
+ *   300 ms, the flames leaning over 4 s, the moon
+ *   brightening over 3 s, and the mist drawing back over 1.2 s. Each changes a pixel by at most a tenth of what its
+ *   layer adds to it. Every one stops under prefers-reduced-motion.
+ */
+
+/* ---- Shown in Candlelight only: board.css keeps every piece display:none otherwise ---- */
+
+/* ---- Shown in Candlelight only, and fading between the skins (CND-17) ----
+   The pieces are laid out in both skins and take no part in Ward's layout: they are absolutely placed and click-through.
+   data-skin drives the OUTER containers' visibility and opacity, with the board's fade time, so the costume fades out to
+   plain Ward over 300 ms on an alert and fades in when it is chosen, instead of snapping. Only the outer containers
+   transition: a child's fade would multiply with its parent's and the result would dip and recover instead of fading.
+   visibility is animatable as a discrete step that flips at the END of a transition to hidden, so the pieces fade first and
+   are properly hidden after, which is what Ward requires (it shows none of Candlelight). Under prefers-reduced-motion
+   nothing fades: the step is immediate. */
+
+.planchette-candle-backdrop,
+.planchette-candle-backdrop > *,
+.planchette-candle-backdrop .planchette-candle-slab > *,
+.planchette-candle-vignette,
+.planchette-pointer .planchette-planchette-shape,
+.planchette-candle-pool,
+.planchette-candle-mist,
+.planchette-candle-slip {
+  display: block;
+}
+
+.planchette-candle-backdrop,
+.planchette-candle-vignette,
+.planchette-pointer .planchette-planchette-shape,
+.planchette-candle-pool,
+.planchette-candle-mist,
+.planchette-candle-slip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--skin-fade-ms) ease, visibility 0s linear var(--skin-fade-ms);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-backdrop,
+.planchette-board[data-skin="candlelight"] .planchette-candle-vignette,
+.planchette-board[data-skin="candlelight"] .planchette-pointer .planchette-planchette-shape,
+.planchette-board[data-skin="candlelight"] .planchette-candle-pool,
+.planchette-board[data-skin="candlelight"] .planchette-candle-mist,
+.planchette-board[data-skin="candlelight"] .planchette-candle-slip {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--skin-fade-ms) ease, visibility 0s;
+}
+
+/* The slip shows only while a word is spelled; the renderer sets its display, which overrides this file's display. */
+
+/* The charge ring's ember is drawn inside the ring's SVG, which the renderer removes at zero charge: it follows the skin. */
+.planchette-board[data-skin="candlelight"] .planchette-charge-ember,
+.planchette-board[data-skin="candlelight"] .planchette-charge-ember-core {
+  display: block;
+}
+
+.planchette-board[data-skin="candlelight"] {
+  /* The table the board stands on: near-black walnut, the floor of every layer above. */
+  background: var(--skin-table);
+}
+
+/* ---- The table and the board's shadow ---- */
+
+.planchette-candle-table {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 58%, color-mix(in srgb, var(--skin-board) 46%, black) 0%, transparent 70%),
+    var(--skin-table);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-board-shadow {
+  inset: 0;
+  border-radius: calc(1.1 * var(--vmin));
+  box-shadow: inset 0 0 calc(3 * var(--vmin)) color-mix(in srgb, black 50%, transparent);
+}
+
+/* ---- The board: a night pane, a chilled edge, a pewter inlay, the moon outside and the lamp in the glass ---- */
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-slab {
+  inset: 0;
+  border-radius: calc(1.1 * var(--vmin));
+  overflow: hidden;
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--skin-board) 72%, var(--skin-moonlight)) 0%,
+      var(--skin-board) 34%,
+      color-mix(in srgb, var(--skin-board) 88%, black) 100%);
+  /* The glass edge: a chilled rim and a hair of light along the top, cut into the pane. */
+  box-shadow:
+    inset 0 calc(0.35 * var(--vmin)) calc(0.9 * var(--vmin)) color-mix(in srgb, var(--skin-moonlight) 30%, transparent),
+    inset 0 calc(-0.5 * var(--vmin)) calc(1.4 * var(--vmin)) color-mix(in srgb, black 62%, transparent),
+    inset calc(0.35 * var(--vmin)) 0 calc(0.9 * var(--vmin)) color-mix(in srgb, var(--skin-moonlight) 16%, transparent),
+    inset calc(-0.35 * var(--vmin)) 0 calc(0.9 * var(--vmin)) color-mix(in srgb, black 40%, transparent);
+}
+
+/* The waviness of old glass: vertical streaks, dark where the pane is thick, pale where it catches the light.
+   Computed once, never animated. */
+.planchette-board[data-skin="candlelight"] .planchette-candle-wood {
+  opacity: 0.3;
+}
+
+.planchette-wood-dark { fill: black; }
+.planchette-wood-light { fill: var(--skin-moonlight); }
+
+/* The sheen: cold light from the top right, and two shafts of it, so the room is not warm everywhere. Still. */
+.planchette-board[data-skin="candlelight"] .planchette-candle-sheen {
+  background:
+    radial-gradient(ellipse 60% 50% at 86% -8%,
+      color-mix(in srgb, var(--skin-moonlight) 18%, transparent), transparent 72%),
+    linear-gradient(103deg,
+      transparent 0 9.2%,
+      color-mix(in srgb, var(--skin-moonlight) 9%, transparent) 9.8% 12.6%,
+      transparent 13.2%),
+    linear-gradient(103deg,
+      transparent 0 17.2%,
+      color-mix(in srgb, var(--skin-moonlight) 6%, transparent) 17.8% 21%,
+      transparent 21.6%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 78%);
+  mask-image: linear-gradient(to bottom, black 0%, transparent 78%);
+}
+
+/* Still stars, and the dust that hangs in the shafts: never a twinkle, never a drift. */
+.planchette-board[data-skin="candlelight"] .planchette-candle-stars {
+  --star: color-mix(in srgb, var(--skin-text) 62%, transparent);
+  --star-dim: color-mix(in srgb, var(--skin-text) 34%, transparent);
+  --dust: color-mix(in srgb, var(--skin-moonlight) 50%, var(--skin-text));
+  background-image:
+    radial-gradient(circle at 11% 5%, var(--dust) 0 calc(0.13 * var(--vmin)), transparent calc(0.3 * var(--vmin))),
+    radial-gradient(circle at 10% 15%, var(--dust) 0 calc(0.16 * var(--vmin)), transparent calc(0.34 * var(--vmin))),
+    radial-gradient(circle at 8.6% 26%, var(--dust) 0 calc(0.12 * var(--vmin)), transparent calc(0.28 * var(--vmin))),
+    radial-gradient(circle at 7.4% 37%, var(--dust) 0 calc(0.17 * var(--vmin)), transparent calc(0.36 * var(--vmin))),
+    radial-gradient(circle at 6% 48%, var(--dust) 0 calc(0.13 * var(--vmin)), transparent calc(0.3 * var(--vmin))),
+    radial-gradient(circle at 18.6% 8%, var(--dust) 0 calc(0.15 * var(--vmin)), transparent calc(0.32 * var(--vmin))),
+    radial-gradient(circle at 17.2% 20%, var(--dust) 0 calc(0.12 * var(--vmin)), transparent calc(0.28 * var(--vmin))),
+    radial-gradient(circle at 15.8% 32%, var(--dust) 0 calc(0.16 * var(--vmin)), transparent calc(0.34 * var(--vmin))),
+    radial-gradient(circle at 4.8% 14%, var(--star) 0 calc(0.2 * var(--vmin)), transparent calc(0.4 * var(--vmin))),
+    radial-gradient(circle at 6.2% 72%, var(--star) 0 calc(0.15 * var(--vmin)), transparent calc(0.34 * var(--vmin))),
+    radial-gradient(circle at 15% 90%, var(--star-dim) 0 calc(0.19 * var(--vmin)), transparent calc(0.4 * var(--vmin))),
+    radial-gradient(circle at 38% 14%, var(--star) 0 calc(0.22 * var(--vmin)), transparent calc(0.44 * var(--vmin))),
+    radial-gradient(circle at 46% 25%, var(--star-dim) 0 calc(0.16 * var(--vmin)), transparent calc(0.36 * var(--vmin))),
+    radial-gradient(circle at 55% 13%, var(--star-dim) 0 calc(0.19 * var(--vmin)), transparent calc(0.4 * var(--vmin))),
+    radial-gradient(circle at 60% 31%, var(--star) 0 calc(0.17 * var(--vmin)), transparent calc(0.36 * var(--vmin))),
+    radial-gradient(circle at 80% 45%, var(--star) 0 calc(0.18 * var(--vmin)), transparent calc(0.38 * var(--vmin))),
+    radial-gradient(circle at 86% 59%, var(--star-dim) 0 calc(0.16 * var(--vmin)), transparent calc(0.36 * var(--vmin))),
+    radial-gradient(circle at 91% 73%, var(--star) 0 calc(0.18 * var(--vmin)), transparent calc(0.38 * var(--vmin))),
+    radial-gradient(circle at 95% 91%, var(--star-dim) 0 calc(0.16 * var(--vmin)), transparent calc(0.36 * var(--vmin))),
+    radial-gradient(circle at 70% 69%, var(--star-dim) 0 calc(0.16 * var(--vmin)), transparent calc(0.36 * var(--vmin)));
+  background-repeat: no-repeat;
+}
+
+/* ---- The frost (CND-32): ferns of ice along the frame, gone wherever a Target or a word shines through ----
+   The layer is a still composition: it is drawn once per Level and width, and never animates, grows or creeps (CND-33).
+   The renderer blocks the warm patches out of its mask. The rim and the corners are the coldest, as on real glass.
+   The ferns are drawn shapes (src/skins/candlelight.dom.ts), not noise: the first frost was a smooth veil with two noise
+   layers whose alpha was near zero, and it read as grime on the edges. The whole layer sits at a little over
+   half: ice at the frame, light enough that the night, the streaks and the stars stay the first thing seen. */
+.planchette-board[data-skin="candlelight"] .planchette-candle-frost {
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
+}
+
+/* The rim and the corners as a mask: the stops are white, so only each gradient's opacity counts — dense at the frame,
+   gone inward. */
+.planchette-frost-stop {
+  stop-color: #ffffff;
+}
+
+/* The veil behind the ferns, and the ferns: lines of ice, as thin on a long fern as on a short one (the stroke does not
+   scale with the shape). */
+.planchette-frost-veil {
+  fill: var(--skin-moonlight);
+  fill-opacity: 0.07;
+}
+
+.planchette-frost-fern {
+  fill: none;
+  stroke: color-mix(in srgb, var(--skin-moonlight) 45%, white);
+  stroke-width: 1.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The inlaid line round the edge of the board: a brass line, a fainter one outside it, and a bracket at each corner.
+   One line weight for all brass (--brass-line). */
+.planchette-board[data-skin="candlelight"] {
+  --brass-line: 1.5px;
+  /* 78%, not 88%. Every plate's inner ring takes this colour, and the painted battery judges a plate's ivory outline
+     by its weaker side: against that ring. Pewter at 88% measured 2.67 (the brass it replaced was 3.03),
+     under the 3:1 floor; at 78% the ring clears it with room. */
+  --brass: color-mix(in srgb, var(--skin-brass) 78%, transparent);
+  /* The face's window (CND-75): the pane the simulated patient's picture is drawn on — the board's own colour, darker. */
+  --face-glass: color-mix(in srgb, var(--skin-board) 55%, black);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-inlay {
+  inset: calc(0.55 * var(--vmin));
+  border-radius: calc(0.7 * var(--vmin));
+  border: var(--brass-line) solid var(--brass);
+  outline: 1px solid color-mix(in srgb, var(--skin-brass) 26%, transparent);
+  outline-offset: calc(0.55 * var(--vmin));
+  --bracket: color-mix(in srgb, var(--skin-brass) 96%, transparent);
+  background:
+    linear-gradient(var(--bracket), var(--bracket)) 0 0 / calc(2.4 * var(--vmin)) var(--brass-line),
+    linear-gradient(var(--bracket), var(--bracket)) 0 0 / var(--brass-line) calc(2.4 * var(--vmin)),
+    linear-gradient(var(--bracket), var(--bracket)) 100% 0 / calc(2.4 * var(--vmin)) var(--brass-line),
+    linear-gradient(var(--bracket), var(--bracket)) 100% 0 / var(--brass-line) calc(2.4 * var(--vmin)),
+    linear-gradient(var(--bracket), var(--bracket)) 0 100% / calc(2.4 * var(--vmin)) var(--brass-line),
+    linear-gradient(var(--bracket), var(--bracket)) 0 100% / var(--brass-line) calc(2.4 * var(--vmin)),
+    linear-gradient(var(--bracket), var(--bracket)) 100% 100% / calc(2.4 * var(--vmin)) var(--brass-line),
+    linear-gradient(var(--bracket), var(--bracket)) 100% 100% / var(--brass-line) calc(2.4 * var(--vmin));
+  background-repeat: no-repeat;
+}
+
+/* The moon hangs outside the pane, cradling the Rest_Zone where the pointer rests: at rest it brightens (CND-15), so from the
+   doorway the paused board reads by its light. The room lamp's warm glow hangs in the glass over the top band, where the
+   walnut board engraved a sun — a halo, never rays, so no plate's line is ever cut across. Both are painted under every
+   Target, and the frost stops wherever the moon or a letter shines through. */
+.planchette-board[data-skin="candlelight"] .planchette-candle-emblem-moon {
+  left: calc(50% - calc(17 * var(--vmin)));        /* not further left: the crescent then reaches into YES and its rim loses its 3:1 (measured) */
+  top: calc(50% - calc(14.5 * var(--vmin)));
+  width: calc(29 * var(--vmin));
+  height: calc(29 * var(--vmin));
+  transition: filter var(--skin-moon-ms, 3000ms) ease;
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-emblem-sun {
+  left: calc(50% - calc(14 * var(--vmin)));
+  top: calc(9.4 * var(--vmin));
+  width: calc(28 * var(--vmin));
+  height: calc(28 * var(--vmin));
+}
+
+/* The lamp is drawn like the rest of the board (in QA: with the moon it felt "like a pic above the UI, like not
+   part of UI"): in the inlay's own line, over tints, with its light a smooth wash that fades as it goes. Before: a solid
+   pewter shade, a white bulb and two blurred haloes. The bulb hangs where the walnut board's sun was, its light reaching as
+   far: on Level 2 the plates over the top band hide the lamp itself, and the light shows under them (CND-58). A first try
+   hung it 12 units lower, and its bulb lay right under MOUTH DRY's edge: the glass there lightened and the plate's line
+   fell to 1.9:1 (measured). */
+.planchette-lamp-halo-in { stop-color: var(--skin-charge-ring); stop-opacity: 0.2; }
+.planchette-lamp-halo-mid { stop-color: var(--skin-charge-ring); stop-opacity: 0.075; }
+.planchette-lamp-halo-out { stop-color: var(--skin-charge-ring); stop-opacity: 0; }
+
+.planchette-lamp-shade-top { stop-color: var(--skin-brass); stop-opacity: 0.2; }
+.planchette-lamp-shade-bottom { stop-color: var(--skin-brass); stop-opacity: 0.05; }
+
+.planchette-lamp-core {
+  fill: var(--skin-charge-ring);
+}
+
+/* The lamp's line does not scale with its box: it is the inlay's own weight (--brass-line), and a hairline beside it. The
+   body is a tint, next to nothing at its rim: on Level 2 the lamp stands in the gutter between MOUTH DRY and PAIN, and a
+   lighter body there lifted the glass beside MOUTH DRY's line (the measurement above). No gold, and nothing solid. */
+.planchette-lamp-cord,
+.planchette-lamp-cap,
+.planchette-lamp-shade,
+.planchette-lamp-rim,
+.planchette-lamp-shine {
+  vector-effect: non-scaling-stroke;
+}
+
+.planchette-lamp-cord {
+  fill: none;
+  stroke: var(--brass);
+  stroke-opacity: 0.75;
+  stroke-width: 1px;
+  stroke-linecap: round;
+}
+
+.planchette-lamp-cap {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 1px;
+}
+
+.planchette-lamp-shade {
+  fill: url(#pl-lamp-shade);
+  stroke: var(--brass);
+  stroke-width: var(--brass-line);
+  stroke-linejoin: round;
+}
+
+.planchette-lamp-rim {
+  fill: none;
+  stroke: color-mix(in srgb, var(--skin-charge-ring) 80%, transparent);
+  stroke-width: var(--brass-line);
+  stroke-linecap: round;
+}
+
+.planchette-lamp-shine {
+  fill: none;
+  stroke: color-mix(in srgb, var(--skin-label) 34%, transparent);
+  stroke-width: 1px;
+  stroke-linecap: round;
+}
+
+/* The lamp under a plate (CND-58 as amended). The renderer marks the board with data-lamp: "whole" where the
+   lamp hangs clear, on a Level 1 board with nothing in its band; "glow" where a plate stands over it — the clock's plate
+   on the wake-up card, the needs and SPEAK on Levels 2 and 3, a prompt, an open Confirm_Offer — and there only its light
+   is painted. (A third value, "none", stepped the lamp aside for the demo mirror in the band; since the face’s one place, the mirror
+   stands in the Rest_Zone on every Level.) Before this change the bulb was drawn on under the plate's
+   edge and showed through the gutter between two plates as a bright shape cut in half (the QA sweep). */
+.planchette-board[data-lamp="glow"] .planchette-lamp-core,
+.planchette-board[data-lamp="glow"] .planchette-lamp-cord,
+.planchette-board[data-lamp="glow"] .planchette-lamp-cap,
+.planchette-board[data-lamp="glow"] .planchette-lamp-shade,
+.planchette-board[data-lamp="glow"] .planchette-lamp-rim,
+.planchette-board[data-lamp="glow"] .planchette-lamp-shine {
+  display: none;
+}
+
+/* And under a plate the light is only the room's: the wash is fainter, so what the plates let through is a warmth and
+   not a stain. */
+.planchette-board[data-lamp="glow"] .planchette-lamp-halo {
+  opacity: 0.5;
+}
+
+/* The thaw follows the planchette as its pool does, over the pool's own 600 ms (the stylesheet's one list of motions, at the
+   top of this file, counts it). Under reduced motion it is simply where the pointer is. */
+.planchette-frost-thaw,
+[data-frost-thaw] {
+  transition: cx 600ms ease, cy 600ms ease;
+}
+
+/* The moon is engraved in the pane (the owner: with the lamp, it felt "like a pic above the UI, like not part
+   of UI"). The day before it was a lit sphere — solid silver in a hairline, soft maria, big stars — and before that a flat
+   wash in an outline: both read as a picture set on the board. The board's own ornament is line: the inlay, the rim of every
+   plate, the brass diamonds at the ends of the clock line. So: the limb in the inlay's own weight (--brass-line), the
+   terminator in a hairline, the crater rims as hairlines that are brighter on the side the light reaches, and inside the
+   crescent a tint of moonlight, deepest at the limb and gone at the horns. Everything is moonlight and a little of the
+   label's ivory. */
+.planchette-moon-halo-in { stop-color: var(--skin-moonlight); stop-opacity: 0.11; }
+.planchette-moon-halo-mid { stop-color: var(--skin-moonlight); stop-opacity: 0.045; }
+.planchette-moon-halo-out { stop-color: var(--skin-moonlight); stop-opacity: 0; }
+.planchette-moon-earth { stop-color: var(--skin-moonlight); stop-opacity: 0.1; }
+.planchette-moon-tint-limb { stop-color: var(--skin-moonlight); stop-opacity: 0.38; }
+.planchette-moon-tint-mid { stop-color: var(--skin-moonlight); stop-opacity: 0.17; }
+.planchette-moon-tint-horn { stop-color: var(--skin-moonlight); stop-opacity: 0.05; }
+
+/* The lit face itself: the tint, not the flat wash the generic emblem rule gives anything called a wash (the class stays
+   on it because the frost test finds the crescent by it). */
+.planchette-candle-emblem-moon .planchette-moon-tint {
+  fill: url(#pl-moon-tint);
+  fill-opacity: 1;
+}
+
+/* The moon's line does not scale with its box either: one weight for the limb, as the inlay's, and hairlines for the rest. */
+.planchette-moon-crater,
+.planchette-moon-crater-lit,
+.planchette-moon-limb-line,
+.planchette-moon-term-line {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.planchette-moon-crater {
+  stroke: var(--skin-moonlight);
+  stroke-opacity: 0.34;
+  stroke-width: 1px;
+}
+
+/* In the dark of the body the rings are barely there. */
+.planchette-moon-crater-dark {
+  stroke-opacity: 0.14;
+}
+
+/* The lit side of a ring in the crescent, where the light reaches it. */
+.planchette-moon-crater-lit {
+  stroke: var(--skin-label);
+  stroke-opacity: 0.5;
+  stroke-width: 1px;
+}
+
+/* The terminator: the light seems to end there rather than be cut. */
+.planchette-moon-term-line {
+  stroke: var(--skin-moonlight);
+  stroke-opacity: 0.36;
+  stroke-width: 1px;
+}
+
+/* The limb, in the inlay's line. */
+.planchette-candle-emblem-moon .planchette-moon-limb-line {
+  stroke: color-mix(in srgb, var(--skin-label) 64%, var(--skin-moonlight));
+  stroke-opacity: 0.8;
+  stroke-width: var(--brass-line);
+}
+
+/* The stars: the clock line's diamonds' kin, at their scale. */
+.planchette-candle-emblem-moon .planchette-emblem-star {
+  fill: color-mix(in srgb, var(--skin-moonlight) 62%, transparent);
+  fill-opacity: 1;
+}
+
+/* Moonlight on the pane round the body, faint, and brighter at rest — over the moon's own 3 s, with it. */
+.planchette-moon-halo {
+  opacity: calc(0.4 + 0.6 * var(--skin-moon, 0));
+  transition: opacity var(--skin-moon-ms, 3000ms) ease;
+}
+
+.planchette-emblem-stroke {
+  fill: none;
+  stroke: color-mix(in srgb, var(--skin-brass) 66%, var(--skin-charge-ring));
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.planchette-emblem-fill {
+  fill: color-mix(in srgb, var(--skin-brass) 66%, var(--skin-charge-ring));
+}
+
+.planchette-emblem-hair {
+  fill: none;
+  stroke: color-mix(in srgb, var(--skin-brass) 66%, var(--skin-charge-ring));
+  stroke-width: 1.1;
+}
+
+.planchette-emblem-star {
+  fill: var(--skin-label);
+  fill-opacity: 0.82;
+}
+
+.planchette-emblem-wash {
+  fill: var(--skin-label);
+  fill-opacity: 0.16;
+}
+
+/* At rest or while the head is below its range, the moon brightens hard enough to read from the doorway (CND-15; the
+   judge's review found the old swing invisible between stills). The whole engraving brightens together under one filter —
+   the line, the rings, the tint and its stars — and its halo of moonlight grows with it (above); that filter and that
+   opacity are the two things that move, over the moon's own 3 s. The frost holds still throughout (CND-33). */
+.planchette-board[data-skin="candlelight"] .planchette-candle-emblem-moon {
+  filter:
+    brightness(calc(1 + 0.3 * var(--skin-moon, 0)))
+    drop-shadow(0 0 calc(calc(0.4 * var(--vmin)) + calc(0.9 * var(--vmin)) * var(--skin-moon, 0)) color-mix(in srgb, var(--skin-moonlight) calc(16% + 34% * var(--skin-moon, 0)), transparent));
+}
+
+/* ---- The two candles: brass, wax, and a flame that is low at rest and leans while the board speaks ---- */
+
+/* The candles stand on the table in the margins beside the board, where no Target ever is: the layout is 160 units wide
+   and anchored on the centre, so a screen wider than 16:10 shows a margin of (W - 160) / 2 units at each side. At 16:10
+   there is no margin and the candles are hidden behind the board's edge; their glow is painted on the board's edge
+   below, so the candlelight is felt at every shape of screen. The candle is centred in its margin (the renderer sets
+   --skin-margin in vmin) and never wider than the margin is. */
+/* The candle stands wholly inside its margin and is clipped to it, so its handle and glow can never reach a Target. The
+   margin is the table beside the board; the board's own edge is where the letters begin. */
+.planchette-board[data-skin="candlelight"] .planchette-candle-light {
+  inset: auto;
+  bottom: calc(3 * var(--vmin));
+  width: min(calc(8.4 * var(--vmin)), calc(var(--skin-margin, calc(0 * var(--vmin))) - calc(2.2 * var(--vmin))));
+  height: min(calc(15 * var(--vmin)), calc((var(--skin-margin, calc(0 * var(--vmin))) - calc(2.2 * var(--vmin))) * 1.8));
+  transform-origin: 50% 100%;
+  opacity: clamp(0, calc((var(--skin-margin, calc(0 * var(--vmin))) - calc(3 * var(--vmin))) * 0.5), 1);
+  transition: opacity var(--skin-fade-ms) ease;
+  /* Clipped on every side to its own box (with room above for the flame), so the handle and the glow reach no Target. */
+  clip-path: inset(calc(-7 * var(--vmin)) calc(-0.4 * var(--vmin)) 0 calc(-0.4 * var(--vmin)) round calc(0.8 * var(--vmin)));
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-light-left {
+  left: calc((var(--skin-margin, calc(0 * var(--vmin))) - min(calc(8.4 * var(--vmin)), calc(var(--skin-margin, calc(0 * var(--vmin))) - calc(2.2 * var(--vmin))))) / 2);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-light-right {
+  right: calc((var(--skin-margin, calc(0 * var(--vmin))) - min(calc(8.4 * var(--vmin)), calc(var(--skin-margin, calc(0 * var(--vmin))) - calc(2.2 * var(--vmin))))) / 2);
+}
+
+/* The sill candles' warmth on the pane's edges: a warm wash from each side, always present, breathing over 6 s. */
+.planchette-board[data-skin="candlelight"] .planchette-candle-slab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 26% 46% at 0% 78%,
+      color-mix(in srgb, var(--skin-charge-ring) calc(9% + 5% * var(--planchette-candle, 1)), transparent), transparent 72%),
+    radial-gradient(ellipse 26% 46% at 100% 78%,
+      color-mix(in srgb, var(--skin-charge-ring) calc(9% + 5% * var(--planchette-candle, 1)), transparent), transparent 72%);
+  animation: planchette-candle-breathe 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* ---- The candle, repainted (the owner: "the candlelight is bad") ----
+   Nothing in it has an outline any more. The wax is lit by the flame above it: ivory with a highlight down its left and a
+   shade down its right, the light soaking through the top third, a melted pool at the lip and two drips. The flame is
+   white where it is hottest, low in the flame, amber toward its tip and cool at the wick, in a tight halo and a wide one.
+   The holder is pewter, lit along its top edges and dark underneath. Every colour is two tokens mixed. */
+.planchette-wax-light { stop-color: var(--skin-label); stop-opacity: 0.97; }
+.planchette-wax-body { stop-color: color-mix(in srgb, var(--skin-label) 64%, var(--skin-charge-ring)); stop-opacity: 0.95; }
+.planchette-wax-shade { stop-color: color-mix(in srgb, var(--skin-moonlight) 58%, var(--skin-charge-ring)); stop-opacity: 0.92; }
+.planchette-wax-warm { stop-color: var(--skin-pointer); stop-opacity: 0.46; }
+.planchette-wax-warm-mid { stop-color: var(--skin-pointer); stop-opacity: 0.18; }
+
+/* The drips, the pool at the lip, and the hairlines of light on the wax. */
+.planchette-wax {
+  fill: color-mix(in srgb, var(--skin-label) 80%, var(--skin-charge-ring));
+  fill-opacity: 0.96;
+}
+
+.planchette-wax-pool {
+  fill: color-mix(in srgb, var(--skin-label) 64%, var(--skin-charge-ring));
+}
+
+.planchette-wax-shine {
+  fill: none;
+  stroke: var(--skin-label);
+  stroke-opacity: 0.62;
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+/* The wick, and the ember it ends in. */
+.planchette-wick {
+  fill: none;
+  stroke: black;
+  stroke-opacity: 0.85;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.planchette-ember {
+  fill: var(--skin-pointer);
+}
+
+/* The holder: pewter, in loops and edges with the light on top. */
+.planchette-pewter-loop {
+  fill: none;
+  stroke: color-mix(in srgb, var(--skin-brass) 76%, black);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+}
+
+.planchette-pewter-shine {
+  fill: none;
+  stroke: var(--skin-brass);
+  stroke-opacity: 0.85;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+/* The flame group: the halos, the root, the flame and its heart scale with --planchette-candle (1 awake, 0.45 at rest)
+   and lean with --planchette-lean (-1 to 1, toward the slip) around the wick. Slow transitions, never a flicker. */
+.planchette-flame-group {
+  transform-box: view-box;
+  transform-origin: 50px 45px;
+  transform: scale(calc(1.14 * var(--planchette-candle, 1))) rotate(calc(var(--planchette-lean, 0) * var(--lean-sign, 1) * 9deg));
+  transition: transform var(--skin-candle-ms, 3000ms) ease;
+}
+
+.planchette-flame-hot { stop-color: var(--skin-label); stop-opacity: 0.97; }
+.planchette-flame-amber { stop-color: var(--skin-pointer); stop-opacity: 0.55; }
+.planchette-halo-tight { stop-color: var(--skin-charge-ring); stop-opacity: 0.55; }
+.planchette-halo-wide { stop-color: var(--skin-pointer); stop-opacity: 0.26; }
+
+/* The cool root of the flame where it leaves the wick. */
+.planchette-flame-root {
+  fill: color-mix(in srgb, var(--skin-moonlight) 72%, var(--skin-pointer));
+  fill-opacity: 0.6;
+}
+
+.planchette-flame-inner {
+  fill: var(--skin-label);
+  fill-opacity: 0.88;
+}
+
+/* The sill candles' own glow: it breathes over 6 s between full and 94% (CND-28 keeps the swing small). */
+.planchette-board[data-skin="candlelight"] .planchette-candle-light::after {
+  content: "";
+  position: absolute;
+  inset: calc(-14 * var(--vmin)) calc(-20 * var(--vmin)) auto calc(-20 * var(--vmin));
+  height: calc(36 * var(--vmin));
+  background: radial-gradient(ellipse 50% 50% at 50% 30%,
+    color-mix(in srgb, var(--skin-charge-ring) calc(9% + 5% * var(--planchette-candle, 1)), transparent), transparent 70%);
+  animation: planchette-candle-breathe 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-light-right::after {
+  animation-delay: -3s;
+}
+
+/* The candle's breathing: the glow's own layer swings between full and 94% of itself over 6 s, so the cycle is twice the
+   3 s the rule names. The swing is deliberately small (CND-28): where the wood is darkest the glow is nearly all the light a
+   pixel has, so the glow's own change is nearly the pixel's whole change. Measured on the painted board, the worst pixel
+   within any 3 s window is under 10% (scripts/costume-motion.mjs). */
+@keyframes planchette-candle-breathe {
+  from { opacity: 1; }
+  to { opacity: 0.94; }
+}
+
+/* ---- The rail: one slim brass bar across the top, holding the nurse controls, the visitor line, the clock and the plaque ---- */
+
+.planchette-board[data-skin="candlelight"] .planchette-topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(8.5 * var(--vmin));
+  border-radius: calc(0.6 * var(--vmin)) calc(0.6 * var(--vmin)) 0 0;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--skin-message-panel) 92%, var(--skin-charge-ring)) 0%,
+    color-mix(in srgb, var(--skin-message-panel) 86%, black) 100%);
+  border: var(--brass-line) solid var(--brass);
+  border-bottom: 0;
+  box-shadow:
+    inset 0 calc(0.2 * var(--vmin)) calc(0.6 * var(--vmin)) color-mix(in srgb, var(--skin-label) 10%, transparent),
+    0 calc(0.3 * var(--vmin)) calc(1 * var(--vmin)) color-mix(in srgb, black 50%, transparent);
+  pointer-events: none;
+}
+
+/* The nurse controls sit on the rail as flat brass-edged plates: no separate boxes stacked on the wood. */
+.planchette-board[data-skin="candlelight"] :is(.planchette-nurse-handle, .planchette-plain-look, .planchette-care-control) {
+  border: var(--brass-line) solid color-mix(in srgb, var(--skin-brass) 72%, transparent);
+  background: color-mix(in srgb, var(--skin-message-panel) 70%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, black 45%, transparent),
+    0 calc(0.25 * var(--vmin)) calc(0.8 * var(--vmin)) color-mix(in srgb, black 45%, transparent);
+  border-radius: calc(0.5 * var(--vmin));
+}
+
+.planchette-board[data-skin="candlelight"] :is(.planchette-nurse-handle, .planchette-plain-look, .planchette-care-control):hover {
+  border-color: var(--skin-label);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-nurse-handle {
+  border-radius: calc(0.6 * var(--vmin)) 0 0 0;
+  border-left: 0;
+
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-plain-look {
+  border-radius: 0 calc(0.6 * var(--vmin)) 0 0;
+  border-right: 0;
+
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-clock {
+  color: var(--skin-label);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 calc(0.12 * var(--vmin)) calc(0.3 * var(--vmin)) color-mix(in srgb, black 70%, transparent);
+}
+
+/* A small brass diamond at each end of the clock's words. Empty content, so there is nothing to read. They flank the words
+ * themselves, a fixed gap out: before this change they stood at 3% in from the line's ends, and a long date ("WEDNESDAY 30
+ * SEPTEMBER") ran into them (the owner's review). */
+.planchette-board[data-skin="candlelight"] .planchette-clock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1em;
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-clock::before,
+.planchette-board[data-skin="candlelight"] .planchette-clock::after {
+  content: "";
+  flex: none;
+  width: calc(0.7 * var(--vmin));
+  height: calc(0.7 * var(--vmin));
+  background: var(--brass);
+  transform: rotate(45deg);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-visitor-hint {
+  text-shadow: 0 calc(0.1 * var(--vmin)) calc(0.3 * var(--vmin)) color-mix(in srgb, black 70%, transparent);
+}
+
+/* "Demo, not the patient." as a small brass plaque: a plate with a bevel and a soft shadow, always visible while a demo runs. */
+.planchette-board[data-skin="candlelight"] .planchette-demo-banner {
+  border: var(--brass-line) solid var(--brass);
+  border-radius: calc(0.4 * var(--vmin));
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--skin-brass) 34%, var(--skin-message-panel)) 0%,
+    color-mix(in srgb, var(--skin-message-panel) 88%, black) 100%);
+  box-shadow:
+    inset 0 calc(0.15 * var(--vmin)) calc(0.4 * var(--vmin)) color-mix(in srgb, var(--skin-label) 22%, transparent),
+    inset 0 calc(-0.15 * var(--vmin)) calc(0.4 * var(--vmin)) color-mix(in srgb, black 55%, transparent),
+    0 calc(0.25 * var(--vmin)) calc(0.8 * var(--vmin)) color-mix(in srgb, black 55%, transparent);
+  color: var(--skin-label);
+  padding: calc(0.5 * var(--vmin)) calc(0.6 * var(--vmin));
+  line-height: 1.2;
+}
+
+/* An alert keeps the window on (11.7 as amended). Its one static accent is an amber frame, as thick as a finger: heavier
+ * than any pause, and nothing that flashes. The bare rim read quieter than a care pause (icu-nurse review of the one-skin
+ * board). */
+.planchette-board[data-skin="candlelight"] .planchette-alert {
+  border: calc(0.9 * var(--vmin)) solid var(--skin-charge-ring);
+}
+
+/* At night the frost thins with the light. */
+.planchette-board[data-skin="candlelight"][data-night="asleep"] .planchette-candle-frost,
+.planchette-board[data-skin="candlelight"][data-night="checking"] .planchette-candle-frost {
+  opacity: 0.22;
+}
+
+/* The way in, as brass-rimmed studs on the card's plate; the pause panel's Start camera to match. */
+.planchette-board[data-skin="candlelight"] .planchette-demo-entry button,
+.planchette-board[data-skin="candlelight"] .planchette-pause-camera button {
+  border: var(--brass-line) solid var(--brass);
+}
+
+/* The one-click way in is framed like the card's own controls: the brass line, and the plaque's shadow under
+ * it. Its second control, the simulated patient, takes the same line; the mouse keeps its ivory edge and moonlight. */
+.planchette-board[data-skin="candlelight"] .planchette-try-it {
+  border: var(--brass-line) solid var(--brass);
+  box-shadow: inset 0 calc(-0.15 * var(--vmin)) calc(0.4 * var(--vmin)) color-mix(in srgb, black 55%, transparent);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-try-it .planchette-try-it-ghost {
+  border: var(--brass-line) solid var(--brass);
+}
+
+/* At night the plaque keeps the reviewed amber words (NGT-1), so its brass plate steps back to the night panel: the amber
+ * was tuned on a flat dark plate, and the lit brass under it left the words at 4.3:1 (measured). */
+.planchette-board[data-skin="candlelight"][data-night="asleep"] .planchette-demo-banner,
+.planchette-board[data-skin="candlelight"][data-night="checking"] .planchette-demo-banner {
+  background: var(--skin-message-panel);
+  box-shadow: inset 0 calc(-0.15 * var(--vmin)) calc(0.4 * var(--vmin)) color-mix(in srgb, black 55%, transparent);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-notices {
+  text-shadow: 0 calc(0.1 * var(--vmin)) calc(0.3 * var(--vmin)) color-mix(in srgb, black 70%, transparent);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-handle-notice-text {
+  border-color: var(--skin-brass);
+  background: var(--skin-message-panel);
+  color: var(--skin-label);
+}
+
+/* ---- Targets ---- */
+
+/* The letters inlaid in the wood: aged ivory set in a shallow recess, with no box, no border and no bracket. The
+   recess is the board's own colour darkened a little, with a hairline of shadow at its top edge. */
+.planchette-board[data-skin="candlelight"] .planchette-target {
+  border: 0;
+  background: none;
+  color: var(--skin-label);
+  text-shadow: 0 calc(0.12 * var(--vmin)) calc(0.3 * var(--vmin)) color-mix(in srgb, black 85%, transparent);
+  box-shadow: none;
+}
+
+/* The recess under each letter: drawn as a soft inset the shape of the tile, barely there. */
+/* The recess is deepest under the letter itself, where the ink sits, and softens to its edges, so ivory clears 7:1 over the
+   lightest grain (measured on the painted board: scripts/skin-contrast.mjs) and the recess still reads as a shallow cut.
+   It paints BEHIND the letter: the Target is a flex container, whose pseudo-element would otherwise stack over its text
+   and darken the ink with it. The Target becomes a stacking context so the recess's z-index stays inside it. */
+.planchette-board[data-skin="candlelight"] .planchette-target {
+  z-index: 0;
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-target::before {
+  content: "";
+  position: absolute;
+  inset: calc(0.6 * var(--vmin));
+  z-index: -1;
+  border-radius: calc(0.5 * var(--vmin));
+  background:
+    radial-gradient(ellipse 70% 62% at 50% 50%, color-mix(in srgb, black 46%, transparent) 0%, color-mix(in srgb, black 30%, transparent) 62%, transparent 100%),
+    color-mix(in srgb, black 22%, transparent);
+  box-shadow: inset 0 calc(0.18 * var(--vmin)) calc(0.4 * var(--vmin)) color-mix(in srgb, black 55%, transparent);
+}
+
+/* A letter aimed at: the candle's light gathers AROUND it as a halo outside the recess, and the recess under the letter
+   only darkens. The label's own background is never lightened while it charges, so its contrast holds (CND-26). */
+/* The halo is a box-shadow, whose blur reaches inward over the tile's edge as well as outward. The first shadow, an inset
+   of the tile's own darkness, masks that inward reach, so the glow is outside only and the tile under the letter stays dark. */
+.planchette-board[data-skin="candlelight"] .planchette-target:has(> .planchette-charge-ring) {
+  box-shadow:
+    inset 0 0 0 calc(2 * var(--vmin)) color-mix(in srgb, var(--skin-board) 100%, transparent),
+    0 0 calc(2 * var(--vmin)) color-mix(in srgb, var(--skin-charge-ring) 34%, transparent);
+  border-radius: calc(0.5 * var(--vmin));
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-target:has(> .planchette-charge-ring)::before {
+  background:
+    radial-gradient(ellipse 70% 62% at 50% 50%, color-mix(in srgb, black 54%, transparent) 0%, color-mix(in srgb, black 36%, transparent) 62%, transparent 100%),
+    color-mix(in srgb, black 26%, transparent);
+  box-shadow: inset 0 calc(0.18 * var(--vmin)) calc(0.4 * var(--vmin)) color-mix(in srgb, black 55%, transparent);
+}
+
+/* The selected cue: a thick outline in ivory and the text change. The outline is a ring round the recess, never a box. */
+.planchette-board[data-skin="candlelight"] .planchette-target[data-selected="true"] {
+  box-shadow: 0 0 0 5px var(--skin-label);
+  border-radius: calc(0.5 * var(--vmin));
+}
+
+/* CALL and CAN'T BREATHE and their confirms stay clear brass-edged plates with soft shadows: the urgent two never look
+   like the rest. */
+.planchette-board[data-skin="candlelight"] .planchette-target:is(
+    [data-target="call"],
+    [data-target="cant-breathe"],
+    [data-target="confirm-call"],
+    [data-target="confirm-cant-breathe"]) {
+  border: 3px solid var(--skin-target-border);
+  border-radius: calc(0.6 * var(--vmin));
+  background: radial-gradient(
+    ellipse 130% 100% at 50% 0%,
+    color-mix(in srgb, var(--skin-board) 70%, var(--skin-message-panel)) 0%,
+    color-mix(in srgb, var(--skin-board) 60%, black) 100%
+  );
+  box-shadow:
+    inset 0 0 0 calc(0.5 * var(--vmin)) color-mix(in srgb, var(--skin-board) 88%, transparent),
+    inset 0 0 0 calc(calc(0.5 * var(--vmin)) + 1px) var(--brass),
+    inset 0 calc(1.3 * var(--vmin)) calc(2.2 * var(--vmin)) color-mix(in srgb, black 55%, transparent),
+    0 calc(0.5 * var(--vmin)) calc(1.6 * var(--vmin)) color-mix(in srgb, black 62%, transparent);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-target:is(
+    [data-target="call"],
+    [data-target="cant-breathe"],
+    [data-target="confirm-call"],
+    [data-target="confirm-cant-breathe"])::before {
+  content: none;
+}
+
+/* The urgent plates warm while they charge, as a candle held closer would warm them. */
+.planchette-board[data-skin="candlelight"] .planchette-target:is(
+    [data-target="call"],
+    [data-target="cant-breathe"],
+    [data-target="confirm-call"],
+    [data-target="confirm-cant-breathe"]):has(> .planchette-charge-ring) {
+  box-shadow:
+    inset 0 0 0 calc(0.5 * var(--vmin)) color-mix(in srgb, var(--skin-board) 88%, transparent),
+    inset 0 0 0 calc(0.5 * var(--vmin)) color-mix(in srgb, var(--skin-board) 88%, transparent),
+    inset 0 0 0 calc(calc(0.5 * var(--vmin)) + 1px) var(--brass),
+    inset 0 calc(1.3 * var(--vmin)) calc(2.2 * var(--vmin)) color-mix(in srgb, black 62%, transparent),
+    0 0 calc(2.4 * var(--vmin)) color-mix(in srgb, var(--skin-charge-ring) 38%, transparent);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-target:is(
+    [data-target="call"],
+    [data-target="cant-breathe"],
+    [data-target="confirm-call"],
+    [data-target="confirm-cant-breathe"])[data-selected="true"] {
+  box-shadow:
+    0 0 0 6px var(--skin-label),
+    0 0 calc(3 * var(--vmin)) color-mix(in srgb, var(--skin-charge-ring) 45%, transparent);
+}
+
+/* The small word plates (SPACE, DELETE, SPEAK, the needs, MORE, BACK, the suggestions) stand where the sun is engraved and
+   where the grain is lightest. A thin margin of the plate's own dark face, outside the brass line, is what the line is
+   seen against: opaque, so no ray or grain shows through it, and the line reads at 3:1 there (measured:
+   scripts/skin-contrast.mjs). It is the shadow a plate standing on wood casts. */
+.planchette-board[data-skin="candlelight"] .planchette-target:not([data-target^="letter-"]):not(
+    [data-target="call"]):not([data-target="cant-breathe"]):not(
+    [data-target="confirm-call"]):not([data-target="confirm-cant-breathe"]):not(
+    [data-target="yes"]):not([data-target="no"]) {
+  outline: 6px solid color-mix(in srgb, var(--skin-board) 48%, black);
+  outline-offset: 0;
+}
+
+/* YES and NO: plates too, lighter than the urgent two, since they are answers the patient uses constantly. */
+.planchette-board[data-skin="candlelight"] .planchette-target:is([data-target="yes"], [data-target="no"]) {
+  border: var(--brass-line) solid var(--brass);
+  border-radius: calc(0.6 * var(--vmin));
+  background: radial-gradient(
+    ellipse 130% 100% at 50% 0%,
+    color-mix(in srgb, var(--skin-board) 74%, var(--skin-message-panel)) 0%,
+    color-mix(in srgb, var(--skin-board) 62%, black) 100%
+  );
+  box-shadow:
+    inset 0 calc(1 * var(--vmin)) calc(2 * var(--vmin)) color-mix(in srgb, black 50%, transparent),
+    0 calc(0.4 * var(--vmin)) calc(1.4 * var(--vmin)) color-mix(in srgb, black 60%, transparent);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-target:is([data-target="yes"], [data-target="no"])::before {
+  content: none;
+}
+
+/* SPACE, DELETE and SPEAK, MORE and BACK, the needs, the mode targets and the suggestions: small brass-edged plates,
+   lighter than the urgent two. Everything that is a word rather than a letter is a plate. */
+.planchette-board[data-skin="candlelight"] .planchette-target:not([data-target^="letter-"]):not(
+    [data-target="call"]):not([data-target="cant-breathe"]):not(
+    [data-target="confirm-call"]):not([data-target="confirm-cant-breathe"]):not(
+    [data-target="yes"]):not([data-target="no"]) {
+  border: var(--brass-line) solid var(--brass);
+  border-radius: calc(0.5 * var(--vmin));
+  background: radial-gradient(
+    ellipse 130% 100% at 50% 0%,
+    color-mix(in srgb, var(--skin-board) 74%, var(--skin-message-panel)) 0%,
+    color-mix(in srgb, var(--skin-board) 62%, black) 100%
+  );
+  box-shadow:
+    inset 0 calc(0.8 * var(--vmin)) calc(1.6 * var(--vmin)) color-mix(in srgb, black 48%, transparent),
+    0 calc(0.35 * var(--vmin)) calc(1.2 * var(--vmin)) color-mix(in srgb, black 58%, transparent);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-target:not([data-target^="letter-"]):not(
+    [data-target="call"]):not([data-target="cant-breathe"]):not(
+    [data-target="confirm-call"]):not([data-target="confirm-cant-breathe"]):not(
+    [data-target="yes"]):not([data-target="no"])::before {
+  content: none;
+}
+
+/* The plate keeps its own dark face while it charges: the inner shadows hold it, and the halo reaches out only. */
+.planchette-board[data-skin="candlelight"] .planchette-target:not([data-target^="letter-"]):has(> .planchette-charge-ring) {
+  box-shadow:
+    inset 0 0 0 calc(2.4 * var(--vmin)) color-mix(in srgb, var(--skin-board) 76%, black),
+    inset 0 calc(0.8 * var(--vmin)) calc(1.6 * var(--vmin)) color-mix(in srgb, black 52%, transparent),
+    0 0 calc(2.2 * var(--vmin)) color-mix(in srgb, var(--skin-charge-ring) 36%, transparent);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-target:not([data-target^="letter-"])[data-selected="true"] {
+  box-shadow:
+    0 0 0 5px var(--skin-label),
+    0 0 calc(2.4 * var(--vmin)) color-mix(in srgb, var(--skin-charge-ring) 40%, transparent);
+}
+
+/* The Charge_Ring is the candle (16.5): a flame-coloured arc with an ember at its tip board.dom.ts places. */
+.planchette-board[data-skin="candlelight"] .planchette-charge-ring path {
+  stroke-width: 1.45;
+  filter:
+    drop-shadow(0 0 calc(0.35 * var(--vmin)) color-mix(in srgb, var(--skin-pointer) 85%, transparent))
+    drop-shadow(0 0 calc(1 * var(--vmin)) color-mix(in srgb, var(--skin-charge-ring) 50%, transparent));
+}
+
+.planchette-charge-ember {
+  fill: var(--skin-pointer);
+  opacity: 0.5;
+  filter: drop-shadow(0 0 calc(0.9 * var(--vmin)) var(--skin-charge-ring));
+}
+
+.planchette-charge-ember-core {
+  fill: var(--skin-label);
+  filter: drop-shadow(0 0 calc(0.4 * var(--vmin)) var(--skin-charge-ring));
+}
+
+/* The word REST: only a word, set wide like an engraving in the wood. */
+.planchette-board[data-skin="candlelight"] .planchette-rest {
+  letter-spacing: 0.18em;
+  text-shadow: 0 calc(0.15 * var(--vmin)) calc(0.35 * var(--vmin)) color-mix(in srgb, black 72%, transparent);
+}
+
+/* Re_Arm holds with the pointer away (9.6): the engraved word is lit from behind, like a Target ready to take
+ * the aim, so the eye finds the way in. */
+.planchette-board[data-skin="candlelight"] .planchette-rest[data-calling="true"],
+.planchette-board[data-skin="candlelight"] .planchette-rest-line {
+  text-shadow:
+    0 calc(0.15 * var(--vmin)) calc(0.35 * var(--vmin)) color-mix(in srgb, black 72%, transparent),
+    0 0 calc(1.4 * var(--vmin)) color-mix(in srgb, var(--skin-charge-ring) 55%, transparent);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-rest-line {
+  letter-spacing: 0.04em;
+  z-index: 15;
+}
+
+/* ---- The planchette: larger, with a lens; its drawing is centred on the aiming point ---- */
+
+.planchette-board[data-skin="candlelight"] .planchette-pointer .planchette-planchette-shape {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: calc(15.6 * var(--vmin));
+  height: calc(20.8 * var(--vmin));                /* 120 x 160 in the viewBox, so the glass stays a circle */
+  filter:
+    drop-shadow(0 calc(0.7 * var(--vmin)) calc(1.3 * var(--vmin)) color-mix(in srgb, black 82%, transparent))
+    drop-shadow(0 0 calc(1.1 * var(--vmin)) color-mix(in srgb, var(--skin-pointer) 34%, transparent));
+  /* Over the top bar the planchette thins out (the renderer sets --pointer-fade from the pointer's height), so the day
+     and time keep reading through it: ATT-4 beats the lens there, and the aimed Target's own cue carries the aim. */
+  opacity: var(--pointer-fade, 1);
+  transition: opacity var(--skin-fade-ms) ease, transform var(--skin-fade-ms) ease;
+}
+
+/* At rest in the moon, the planchette kneels under it: smaller, a little dimmer, its top below the word REST. The aiming
+ * dot keeps the exact point, and the pool of light stays on it. */
+.planchette-board[data-skin="candlelight"] .planchette-pointer[data-resting="true"] .planchette-planchette-shape {
+  transform: translate(-50%, 62%) scale(0.72);
+  opacity: calc(var(--pointer-fade, 1) * 0.78);
+}
+
+/* The planchette is the warm amber-glass heart, the one warm object on the cold pane. */
+.planchette-walnut-light { stop-color: color-mix(in srgb, var(--skin-charge-ring) 42%, var(--skin-board)); }
+.planchette-walnut { stop-color: color-mix(in srgb, var(--skin-charge-ring) 24%, var(--skin-board)); }
+.planchette-walnut-dark { stop-color: color-mix(in srgb, var(--skin-charge-ring) 14%, black); }
+
+.planchette-brass-light { stop-color: var(--skin-charge-ring); }
+.planchette-brass { stop-color: var(--skin-brass); }
+.planchette-brass-dark { stop-color: color-mix(in srgb, var(--skin-brass) 60%, black); }
+
+.planchette-walnut-body {
+  fill: url(#pl-walnut);
+  fill-opacity: 0.62;
+  stroke: url(#pl-brass);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+/* At rest the planchette settles: its wood goes thinner so the moon and the word REST read through it (CND-15). */
+.planchette-board[data-skin="candlelight"] .planchette-walnut-body {
+  fill-opacity: calc(0.66 - 0.36 * var(--skin-moon, 0));
+}
+
+
+.planchette-body-grain path {
+  fill: none;
+  stroke: black;
+  stroke-opacity: 0.26;
+  stroke-width: 0.9;
+}
+
+.planchette-caster-wheel {
+  fill: color-mix(in srgb, var(--skin-message-panel) 85%, black);
+  stroke: var(--skin-brass);
+  stroke-width: 1.6;
+}
+
+.planchette-caster-pin { fill: var(--skin-brass); }
+
+/* The lens: glass with a dome, a bright rim, a hairline and a glint. It is see-through, so the board under it shows. */
+/* The glass is clear: nothing is painted over the aiming point, so the letter under it shows exactly as it is. The lens
+   is the brass rim and the glint at its edge, and the light it gathers around the letter (the Target's own halo). */
+.planchette-glass {
+  fill: url(#pl-glass);
+  fill-opacity: 0.04;
+}
+
+.planchette-glass-light { stop-color: var(--skin-label); stop-opacity: 0.9; }
+.planchette-glass-dark { stop-color: var(--skin-moonlight); stop-opacity: 0.6; }
+
+.planchette-glass-hair {
+  fill: none;
+  stroke: var(--skin-label);
+  stroke-opacity: 0.42;
+  stroke-width: 0.8;
+}
+
+.planchette-glass-glint {
+  fill: none;
+  stroke: var(--skin-label);
+  stroke-opacity: 0.5;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.planchette-lens-rim {
+  fill: none;
+  stroke: url(#pl-brass);
+  stroke-width: 3;
+}
+
+/* The flame at the tip: as tall as --planchette-charge, which the renderer sets from the Target being held. It stands
+   on the point forward and grows from it. */
+.planchette-tip-flame {
+  transform-box: view-box;
+  transform-origin: 60px 40px;
+  transform: scale(calc(0.35 + 0.65 * var(--planchette-charge, 0)));
+  opacity: calc(0.35 + 0.65 * var(--planchette-charge, 0));
+}
+
+.planchette-planchette-flame:not(.planchette-flame-inner) {
+  fill: url(#pl-flame);
+  filter: drop-shadow(0 0 1.8px var(--skin-charge-ring));
+}
+
+.planchette-flame-inner {
+  fill: var(--skin-label);
+  fill-opacity: 0.82;
+}
+
+.planchette-flame-core { stop-color: var(--skin-label); stop-opacity: 1; }
+.planchette-flame-mid { stop-color: var(--skin-charge-ring); stop-opacity: 0.9; }
+.planchette-flame-edge { stop-color: var(--skin-pointer); stop-opacity: 0; }
+
+/* The aiming point itself, at the centre of the glass: a small ember where Ward's dot is. It is the one part of the
+ * planchette that does not thin out: a faded ember fell under its own floor (the pointer's 3:1, 22.1; painted contrast
+ * battery: 2.5:1 at a quarter of its brightness). What knelt on the words was its glow, and that still
+ * fades with the planchette that carries it (the renderer's --pointer-fade; icu-nurse second pass, finding 6). */
+.planchette-board[data-skin="candlelight"] .planchette-pointer .planchette-pointer-dot {
+  width: calc(0.9 * var(--vmin));
+  height: calc(0.9 * var(--vmin));
+  background: var(--skin-charge-ring);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-pointer .planchette-pointer-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 0 calc(0.7 * var(--vmin)) var(--skin-pointer),
+    0 0 calc(1.6 * var(--vmin)) color-mix(in srgb, var(--skin-charge-ring) 55%, transparent);
+  opacity: var(--pointer-fade, 1);
+}
+
+/* The pool of candlelight that follows the planchette: it is centred on the pointer's position by the renderer
+   (--pool-x, --pool-y in percentages) and eases after it over 600 ms. It is warm and faint: a tenth of the light. */
+.planchette-board[data-skin="candlelight"] .planchette-candle-pool {
+  inset: 0;
+  background: radial-gradient(circle calc(24 * var(--vmin)) at var(--pool-x, 50%) var(--pool-y, 50%),
+    color-mix(in srgb, var(--skin-charge-ring) 11%, transparent), transparent 70%);
+  transition: background 600ms ease;
+  pointer-events: none;
+}
+
+/* ---- The mist at the board's edges: shown while a recalibration runs, it draws back as the head reaches each way ----
+   It paints under the Targets (board.css gives its layer z-index 8, below the target layer), so no label's background is
+   lightened by it: a Target keeps its own face, and the mist is seen on the wood between them. */
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-mist {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 44% 22% at 12% 70%,
+      color-mix(in srgb, var(--skin-moonlight) calc(20% * (1 - var(--skin-mist, 0))), transparent), transparent 72%),
+    radial-gradient(ellipse 50% 24% at 88% 64%,
+      color-mix(in srgb, var(--skin-moonlight) calc(18% * (1 - var(--skin-mist, 0))), transparent), transparent 72%),
+    radial-gradient(ellipse 80% 18% at 50% 97%,
+      color-mix(in srgb, var(--skin-text) calc(10% * (1 - var(--skin-mist, 0))), transparent), transparent 72%);
+  opacity: 0;
+  transition: opacity 1200ms ease;
+  pointer-events: none;
+}
+
+.planchette-board[data-skin="candlelight"][data-calibrating="true"] .planchette-candle-mist {
+  opacity: 1;
+}
+
+/* ---- The slip: a leaded strip of etched panes (CND-34), one pane per chosen letter, fading in over 300 ms. The text stays
+   plain. The slip is the Spelling_Line dressed as a strip of small glass panes set in pewter came, laid on the board: the
+   renderer places it on the line's own rectangle, so the skin moves nothing. The line's own text and caret are hidden
+   beneath it in Candlelight (same words, same size); the slip carries its own caret after the last pane. ---- */
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-slip {
+  align-items: center;
+  justify-content: center;
+  gap: 0.14em;                 /* between panes: the came shows through */
+  padding: calc(0.32 * var(--vmin)) calc(0.4 * var(--vmin));
+  border-radius: calc(0.6 * var(--vmin));
+  /* The came that holds the panes: dark pewter on the pane's own night, a shade lighter along its top edge, so the strip
+     reads as leaded glass laid on the window and not as a bright bar (the first try was a light grey band). */
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--skin-brass) 30%, var(--skin-board)) 0%,
+      color-mix(in srgb, var(--skin-brass) 13%, var(--skin-board)) 62%,
+      color-mix(in srgb, var(--skin-brass) 8%, var(--skin-board)) 100%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--skin-brass) 55%, transparent),
+    inset 0 calc(-0.4 * var(--vmin)) calc(1.2 * var(--vmin)) color-mix(in srgb, var(--skin-brass) 28%, transparent),
+    0 calc(0.5 * var(--vmin)) calc(1.6 * var(--vmin)) color-mix(in srgb, black 60%, transparent);
+  color: var(--skin-label);
+  font-size: calc(5 * var(--vmin));               /* the Spelling_Line's size (14.8, 22.2), unchanged */
+  line-height: 1.15;
+  font-weight: 600;
+  white-space: pre;
+  letter-spacing: 0.06em;
+}
+
+/* Each letter is etched into a pane of its own: the pane is a dark glass with a light caught on its top edge, and the letter
+   fades in over the fade time and holds. Nothing blinks. */
+.planchette-candle-slip-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  min-width: 0.95em;
+  padding: 0 0.1em;
+  border-radius: calc(0.22 * var(--vmin));
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--skin-board) 74%, white 14%) 0%,
+      color-mix(in srgb, var(--skin-board) 90%, white) 46%,
+      color-mix(in srgb, var(--skin-board) 82%, black) 100%);
+  box-shadow:
+    inset 0 calc(0.08 * var(--vmin)) 0 color-mix(in srgb, var(--skin-label) 34%, transparent),
+    inset calc(0.06 * var(--vmin)) 0 0 color-mix(in srgb, var(--skin-label) 14%, transparent),
+    inset calc(-0.06 * var(--vmin)) 0 0 color-mix(in srgb, black 60%, transparent),
+    inset 0 calc(-0.1 * var(--vmin)) calc(0.25 * var(--vmin)) color-mix(in srgb, black 50%, transparent);
+  text-shadow: 0 calc(0.05 * var(--vmin)) calc(0.12 * var(--vmin)) color-mix(in srgb, black 70%, transparent);
+  opacity: 0;
+  animation: planchette-ink var(--skin-fade-ms) ease-out forwards;
+}
+
+/* The slip's caret, after the last pane: a thin ember that never blinks, the Spelling_Line's own in miniature. */
+.planchette-candle-slip-caret {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0.6ch;
+  align-self: center;
+  height: 62%;
+  margin: 0 0.04em;
+  border-radius: calc(0.12 * var(--vmin));
+  background: var(--skin-charge-ring);
+  box-shadow: 0 0 calc(0.7 * var(--vmin)) color-mix(in srgb, var(--skin-pointer) 50%, transparent);
+}
+
+@keyframes planchette-ink {
+  from { opacity: 0; transform: translateY(calc(0.15 * var(--vmin))); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Under the slip, the Spelling_Line's own text and caret are hidden in Candlelight: the slip carries the same words and,
+   since its panes made it wider than the line's text (CND-34), its own caret after the last pane. The rule looks from the
+   board root: the slip is not a sibling of the line, and the older sibling rule had never matched (found in QA). */
+.planchette-board[data-skin="candlelight"]:has(.planchette-candle-slip[style*="display: flex"]) .planchette-spelling-text,
+.planchette-board[data-skin="candlelight"]:has(.planchette-candle-slip[style*="display: flex"]) .planchette-caret {
+  visibility: hidden;
+}
+
+/* ---- The lens: the letter under the glass is drawn larger (CND-10) ---- */
+
+/* The lens (CND-10): the letter under the glass is drawn brighter and a little larger, from its own centre, and lifted
+   above the planchette's lobes so nothing of the planchette comes between the patient and the letter being aimed at. */
+.planchette-board[data-skin="candlelight"] .planchette-target[data-aimed="true"] {
+  z-index: 51;
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-target[data-aimed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: calc(0.5 * var(--vmin));
+  box-shadow: 0 0 calc(2.4 * var(--vmin)) color-mix(in srgb, var(--skin-charge-ring) 40%, transparent);
+  pointer-events: none;
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-target {
+  transition: opacity var(--skin-fade-ms) ease, box-shadow var(--skin-fade-ms) ease;
+}
+
+/* The flames lean toward the slip while the board speaks: both toward the centre of the board, slowly (CND-14). */
+.planchette-candle-light-left .planchette-flame-group {
+  --lean-sign: 1;
+}
+
+.planchette-candle-light-right .planchette-flame-group {
+  --lean-sign: -1;
+}
+
+/* ---- Panels: black lacquer with an ivory inlay and a brass line; the same plate for every message ---- */
+
+.planchette-board[data-skin="candlelight"] :is(
+    .planchette-strip,
+    .planchette-mode-prompt,
+    .planchette-pause,
+    .planchette-camera-sign,
+    .planchette-cannot-call,
+    .planchette-calibration,
+    .planchette-preview,
+    .planchette-candlelight-offer,
+    .planchette-nurse-drawer) {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--skin-message-panel) 88%, var(--skin-charge-ring)) 0%,
+    var(--skin-message-panel) 38%,
+    color-mix(in srgb, var(--skin-message-panel) 82%, black) 100%
+  );
+  border: 2px solid var(--skin-label);
+  box-shadow:
+    inset 0 0 0 calc(0.5 * var(--vmin)) var(--skin-message-panel),
+    inset 0 0 0 calc(calc(0.5 * var(--vmin)) + 1px) var(--brass),
+    inset 0 calc(1.2 * var(--vmin)) calc(2.6 * var(--vmin)) color-mix(in srgb, black 45%, transparent),
+    0 calc(0.8 * var(--vmin)) calc(2.6 * var(--vmin)) color-mix(in srgb, black 68%, transparent);
+  text-shadow: 0 calc(0.15 * var(--vmin)) calc(0.35 * var(--vmin)) color-mix(in srgb, black 80%, transparent);
+}
+
+/* The Spelling_Line and its caret: the line is the ivory slip's edge, and the caret is a thin ember that never blinks. */
+.planchette-board[data-skin="candlelight"] .planchette-spelling {
+  text-shadow: 0 calc(0.12 * var(--vmin)) calc(0.3 * var(--vmin)) color-mix(in srgb, black 80%, transparent);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-caret {
+  background: var(--skin-charge-ring);
+  box-shadow: 0 0 calc(0.7 * var(--vmin)) color-mix(in srgb, var(--skin-pointer) 50%, transparent);
+}
+
+/* The drawer's and the offer's buttons: brass-edged, ivory lettered. */
+.planchette-board[data-skin="candlelight"] :is(.planchette-candlelight-offer, .planchette-nurse-drawer) button {
+  border: var(--brass-line) solid var(--brass);
+  background: color-mix(in srgb, var(--skin-message-panel) 80%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, black 55%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--skin-label) 18%, transparent);
+}
+
+/* ---- Reduced motion: every decorative motion stops and holds still (accessibility.md) ---- */
+
+/* ---- Reduced motion (accessibility.md; CND-27): every decorative motion stops and holds still ----
+   A sweep rather than a list: nothing inside the Candlelight board animates or transitions under prefers-reduced-motion,
+   its pseudo-elements included. The board's own pieces (the charge ring, the pointer, the panels) are covered by the same
+   rule in board.css. What still changes is the board's state itself, drawn at once with no easing: the pointer moves
+   because the head moves, and nothing else moves on its own. */
+@media (prefers-reduced-motion: reduce) {
+  .planchette-board[data-skin="candlelight"],
+  .planchette-board[data-skin="candlelight"] *,
+  .planchette-board[data-skin="candlelight"] *::before,
+  .planchette-board[data-skin="candlelight"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* The slip's letters are inked by an animation; with it stopped they must still be readable, so they are simply there. */
+  .planchette-board[data-skin="candlelight"] .planchette-candle-slip-letter,
+  .planchette-board[data-skin="candlelight"] .planchette-candle-slip-caret {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- The face's window (CND-19; redrawn as CND-75, the owner: "the camera or UI size is soooo big and
+   soooo ugly"): the simulated patient's whole picture in a pane of dark glass, a line in the inlay's own weight round it,
+   and the caption in two lines under it ----
+   Built by the lazy module src/trial/mirror.dom.ts on a demo link only, and placed by the renderer on the rectangle the
+   model allows: the same 22 by 16.5 units of picture in each of its three places. In Ward it is never mounted. Its canvas is
+   mirrored the way the live preview is, so the patient's right is the screen's right, as the pointer's convention moves it.
+   When the face is out of view the glass clouds over and says so.
+   Before: a wide oval, 64 units across on Level 1 — three times the width of the picture — and the trial's pale ward wall
+   and pillow showing behind the head as a bright cloud. Now the wall and the pillow are the board's own dark glass
+   (src/sim/face3d/shader.ts, uGlass), which only the mirror asks for: the trial's camera pass still reads the pale wall. */
+
+.planchette-candle-mirror-slot {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  z-index: 14;                      /* over the board, the letters and the slip; under the panels (20, 40) and the pointer (50) */
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-mirror {
+  position: absolute;
+  inset: 0;
+}
+
+/* The pane: the picture's own size and shape, with the caption's 6.6 units under it. One line, in the inlay's weight
+   (--brass-line), a hairline of shadow inside it, and nothing else: no oval, no gradient, no glow. Its colour is read by the
+   mirror's module and given to the renderer, so the picture's own glass is this colour to the bit. */
+.planchette-board[data-skin="candlelight"] .planchette-candle-mirror-glass {
+  position: absolute;
+  inset: 0 0 calc(6.6 * var(--vmin)) 0;
+  overflow: hidden;
+  border-radius: calc(1.6 * var(--vmin));
+  background: var(--face-glass);
+  box-shadow:
+    0 0 0 var(--brass-line) var(--brass),
+    inset 0 0 0 1px color-mix(in srgb, black 55%, transparent);
+}
+
+/* The picture, mirrored like the live preview: the renderer's whole frame, never a crop and never a zoom (CND-69). */
+.planchette-board[data-skin="candlelight"] .planchette-candle-mirror-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scaleX(-1);
+}
+
+/* The cloud over the glass: it fades in over the fade time and never flashes. The words are plain, and they are held to the
+ * slip's 7:1: a dark cloud, not a pale mist — "Face out of view" stood at 2.5:1 on the pale one (the battery,
+ * the first time the mirror came to be measured clouded). */
+.planchette-board[data-skin="candlelight"] .planchette-candle-mirror-cloud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 calc(1.6 * var(--vmin));
+  text-align: center;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--skin-board) 92%, black);
+  color: var(--skin-message-text);
+  font-size: calc(3.4 * var(--vmin));
+  line-height: 1.15;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity var(--skin-fade-ms) ease;
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-mirror[data-clouded="true"] .planchette-candle-mirror-cloud {
+  opacity: 1;
+}
+
+/* While the glass is clouded the face is not shown beneath it. */
+.planchette-board[data-skin="candlelight"] .planchette-candle-mirror[data-clouded="true"] .planchette-candle-mirror-face {
+  visibility: hidden;
+}
+
+/* The caption: "Simulated patient <seed>. No camera.", its text unchanged to the letter, in two lines under the pane —
+   "Simulated patient" over "<seed>. No camera." — on a plate as wide as the pane. Before this change it was one long line at
+   2.8vmin under a wide oval; in a pane 22 units wide one line would be twice the pane. At 2.3vmin it is 17.7 px at 768 and
+   never under 16 px at the three required viewports. */
+.planchette-board[data-skin="candlelight"] .planchette-candle-mirror-piece {
+  white-space: nowrap;
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-mirror-piece:first-child {
+  display: block;
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-mirror-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  padding: calc(0.3 * var(--vmin)) calc(0.4 * var(--vmin));
+  border-radius: calc(0.6 * var(--vmin));
+  background: color-mix(in srgb, var(--skin-message-panel) 92%, transparent);
+  text-align: center;
+  white-space: normal;
+  font-size: calc(2.3 * var(--vmin));
+  line-height: 1.2;
+  color: var(--skin-message-text);
+  text-shadow: 0 calc(0.1 * var(--vmin)) calc(0.3 * var(--vmin)) color-mix(in srgb, black 70%, transparent);
+}
+
+/* In the Rest_Zone, on Levels 2 and 3 (CND-19 as amended), the window is the locket: 24 units wide, the zone
+   and 1.5 of glass above it, with the word REST over its glass and the picture at the glass's bottom, a unit of glass on each
+   side of it. The caption has the locket's width, so it takes the preview's own size again (2.6vmin). */
+.planchette-board[data-skin="candlelight"] .planchette-candle-mirror-slot[data-place="rest"] .planchette-candle-mirror-glass {
+  border-radius: calc(4 * var(--vmin));              /* a window, not a tile: the word REST stands over its top */
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-mirror-slot[data-place="rest"] .planchette-candle-mirror-face {
+  inset: auto auto 0 50%;
+  width: calc(22 * var(--vmin));
+  height: calc(16.5 * var(--vmin));
+  transform: translateX(-50%) scaleX(-1);
+}
+
+.planchette-board[data-skin="candlelight"] .planchette-candle-mirror-slot[data-place="rest"] .planchette-candle-mirror-label {
+  font-size: calc(2.6 * var(--vmin));
+}
+
+/* The moon cradles the Rest_Zone; while the face stands there it would show around the frame's edge, so it lays down. The
+ * word REST is a plain node in the panel layer, which has no z-index of its own: there it painted under the mirror, so while
+ * the face is in the zone it is lifted over the glass — still under the panels (20, 40) and the pointer (50). */
+.planchette-board[data-skin="candlelight"][data-rest-face="true"] .planchette-candle-emblem-moon {
+  display: none;
+}
+
+.planchette-board[data-skin="candlelight"][data-rest-face="true"] .planchette-rest {
+  z-index: 15;
+}

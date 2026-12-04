@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Dev-only pose recorder (spec ghost-trial, task 10; GT-19). Not an input of the production build, so it never ships:
+     the patient promise "Nothing is recorded" stays true. It saves head angles and tracker flags only, never a picture. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pose recorder (dev only)</title>
+    <style>
+      body { font: 16px sans-serif; margin: 16px; max-width: 46em; }
+      button { font-size: 16px; min-height: 44px; min-width: 44px; margin: 4px 8px 4px 0; }
+      #log { color: #333; }
+    </style>
+  </head>
+  <body>
+    <h1>Pose recorder (dev only)</h1>
+    <p>
+      This page is for building a small set of real head-movement traces. It saves only the head angles and the tracker's flags, frame by
+      frame, to a JSON file. It saves no video and no image. It is not in the production build.
+    </p>
+    <p>
+      Use it with a volunteer, never with a patient. The volunteer must know that the camera runs while it is on and that only angles are saved.
+    </p>
+    <p><label>Number for the file: <input id="seed" type="number" min="1" value="900001" /></label></p>
+    <p>
+      <button id="start">Start camera</button>
+      <button id="rec" disabled>Start saving angles</button>
+      <button id="stop" disabled>Stop and save file</button>
+    </p>
+    <p id="log" role="status">The camera is off.</p>
+    <video id="cam" playsinline muted width="320" height="240" style="transform: scaleX(-1); background: #000"></video>
+    <script type="module" src="/trial/record.dom.ts"></script>
+  </body>
+</html>

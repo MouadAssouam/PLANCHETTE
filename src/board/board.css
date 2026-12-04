@@ -1,0 +1,1191 @@
+/*
+ * The board's shared stylesheet (task 14.2): sizes, layout and fades. Colours come only from the skin's custom
+ * properties, which board.dom.ts writes from src/skins/tokens.ts, so no geometry lives in a skin and no colour
+ * lives here (structure.md; LAY-1; Requirement 16.2).
+ *
+ * Sizes come from accessibility.md and Requirement 22.2: board labels at a cap height of 6vmin, the Message_Strip at
+ * the model's 8 or 5vmin, the Clock_Line at 4vmin, pause and alert reason lines at 8vmin (7vmin in the top-centre
+ * band), the Spelling_Line at 5vmin with a caret, nurse text at 16px or more, nurse controls at least 44 × 44 CSS px.
+ * Every screen change fades over --skin-fade-ms (at least 300 ms; 22.4). Nothing flashes (22.3).
+ *
+ * Every Target renders with data-target="<id>" (structure.md); nurse controls never do (17.6, ALR-3). The word "REST" is a plain text node: no border, no tile, no ring (7.12).
+ *
+ * Positions: the renderer places every box with left/top/width/height in percentages of the board, from the
+ * Layout_Table's Board_Units. The stylesheet never moves a Target.
+ */
+
+/* The board fills the viewport; vmin is the Shorter_Side's hundredth, exactly one Board_Unit. */
+/* Nurse text and controls are sized in CSS px (16 px text, 44 px controls: 17.8, 3.7), and the board in vmin. In a window
+ * shorter than the reference 768 px (the e2e viewport, 1366x768) the px pieces would stay their size while the board shrank
+ * round them — the owner: "when i minimize the browser the UI ... didn't go small with it" — and on the wake-up
+ * card the way in pushed "You are in the hospital." over the card's edge from 1280x720 down. So a px of these pieces is
+ * --ui-px: one CSS px from 768 px up, exactly as before, and below it the board's own scale, so the whole page shrinks
+ * together. The print sheet keeps true px. */
+:root {
+  /* The board unit: 1% of the Board's shorter side. board.dom.ts sets it to the fitted Board's in a window narrower than 16:10. */
+  --vmin: 1vmin;
+  --ui-px: min(1px, calc(100 * var(--vmin) / 768));
+}
+
+.planchette-board {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-weight: 600;
+  background: var(--skin-board);
+  color: var(--skin-text);
+  /* Scrollbars and form controls follow the board's dark colours rather than the operating system's. */
+  color-scheme: dark;
+  /* The one transition the board root has: the skin change itself (16.12). */
+  transition: background-color var(--skin-fade-ms) ease;
+}
+
+/* Every control on the board is set in the board's own type. A <button> otherwise keeps the browser's — Arial, regular —
+ * and Nurse menu and Care, the first thing a judge sees, read as plain form buttons (the owner's review). */
+.planchette-board button {
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* The page behind the board is black, so the first render fades up from black, not from a white page: nothing bright
+   flashes at the bedside when the board opens. */
+html {
+  background: black;
+}
+
+/* Every box's percentage size is its visual size, border included, so the 2-unit gaps the Layout_Table
+   guarantees are the gaps the patient sees (Requirement 3.4). Without this, each target's border eats
+   2 px from every neighbouring gap. */
+.planchette-board, .planchette-board *, .planchette-board *::before, .planchette-board *::after {
+  box-sizing: border-box;
+}
+
+/* ---- The top bar: the Nurse_Handle, the Visitor_Hint, the Clock_Line, the Demo_Banner ---- */
+
+.planchette-line {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--skin-text);
+  transition: opacity var(--skin-fade-ms) ease;
+}
+
+.planchette-clock {
+  font-size: calc(4.3 * var(--vmin));            /* 22.2: the Clock_Line at 4vmin; 4.3 so the rendered cap clears 4vmin's ink measure (a11y review) */
+  line-height: 1.15;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.planchette-visitor-hint {
+  font-size: calc(2.2 * var(--vmin));            /* the largest size at which "Ask a yes or no question." keeps to one line beside Care */
+  line-height: 1.2;
+  white-space: normal;
+  /* The Pause-for-care control sits beside the Nurse_Handle, occupying the first 9.2 units of VISITOR_HINT_REF
+     (11.4); padding-left in Board_Units clears it, and the hint wraps inside what is left instead of running into
+     the Clock_Line. */
+  padding-left: calc(9.4 * var(--vmin));
+}
+
+/* The handle's notice panel opens over the hint's slot on hover or focus: the hint steps aside while it is open, instead of
+ * showing "...on." and half a line from under it (the owner's review: the cut-off "Ask a yes or no question."). */
+.planchette-board:has(.planchette-nurse-handle[data-notice="waiting"]:is(:hover, :focus-visible)) .planchette-visitor-hint {
+  visibility: hidden;
+}
+
+.planchette-demo-banner {
+  font-size: calc(2.2 * var(--vmin));
+  line-height: 1.15;
+  white-space: normal;
+  text-align: right;
+}
+
+.planchette-nurse-handle,
+.planchette-care-control {
+  position: absolute;
+  font-size: calc(16 * var(--ui-px));               /* drawer-sized text, so the label stays readable (17.8) */
+  line-height: 1.1;
+  min-width: calc(44 * var(--ui-px));               /* 3.7, accessibility.md: gloved hands on a mouse */
+  min-height: calc(44 * var(--ui-px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: transparent;
+  color: var(--skin-label);
+  cursor: pointer;
+  z-index: 30;
+}
+
+.planchette-nurse-handle:focus-visible,
+.planchette-care-control:focus-visible,
+.planchette-nurse-drawer button:focus-visible {
+  /* A visible focus outline at 3:1 or better (17.5); the skin's target border token is the outline colour. */
+  outline: 3px solid var(--skin-target-border);
+  outline-offset: 1px;
+}
+
+/* The handle's notice mark: a filled dot beside the label, with the notice text as a panel that opens to the
+   right of the handle, where there is room to read it (17.9, 17.11). The handle's own box is too small for the
+   text; the panel carries it instead and hides with the mark when nothing waits. */
+.planchette-handle-notice {
+  position: absolute;
+  /* The lower corner, under "menu" (the shorter word): at the top it sat on the e of "Nurse". */
+  bottom: calc(5 * var(--ui-px));
+  right: calc(5 * var(--ui-px));
+  width: calc(11 * var(--ui-px));
+  height: calc(11 * var(--ui-px));
+  border-radius: 50%;
+  background: var(--skin-label);
+}
+
+.planchette-handle-notice-text {
+  position: absolute;
+  display: none;                  /* the renderer writes it out where its rows fit; otherwise hover or focus shows it */
+  left: calc(200% + 6px);         /* clears the Care control directly beside Nurse menu */
+  top: 2px;
+  width: max-content;
+  background: var(--skin-message-panel);
+  color: var(--skin-text);
+  font-size: calc(16 * var(--ui-px));                 /* nurse text at 16 px or more (17.8); the icu-nurse review flagged the old 12 px */
+  font-weight: 600;
+  line-height: 1.12;               /* three rows of 16 px, and the panel still ends above CALL's plate */
+  text-align: left;
+  white-space: pre-wrap;           /* the model's lines, wrapped where the panel runs out of room */
+  overflow-wrap: break-word;
+  padding: calc(4 * var(--ui-px)) calc(8 * var(--ui-px));
+  border: 1px solid var(--skin-target-border);
+  z-index: 35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--skin-fade-ms) ease;
+  max-height: calc(calc(9 * var(--vmin)) - 4px);   /* the top bar's height less a gap: never over CALL (the nurse review, finding 7) */
+  overflow: hidden;
+}
+
+/* Written out whenever a notice waits (17.9: read without opening the drawer). The renderer sizes the panel to the room
+ * between Care and the clock's words and marks whether that room holds a line; where it does not, the panel waits for
+ * the hover or the focus — the notice lines show whole there, never an empty panel and a bare dot (finding 8). Until
+ *  it was hover-only, and on the board screens it was nothing at all. The hover and the focus reveal it only
+ * while a notice waits (data-notice, from the renderer): with nothing waiting there would be nothing to read, and the
+ * empty box stood over the first letter of the family's hint. */
+.planchette-handle-notice-text[data-written="true"],
+.planchette-nurse-handle[data-notice="waiting"]:hover .planchette-handle-notice-text,
+.planchette-nurse-handle[data-notice="waiting"]:focus-visible .planchette-handle-notice-text {
+  display: block;
+  opacity: 1;
+}
+
+/* ---- Targets ---- */
+
+.planchette-target {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--skin-target-border);   /* 3:1 against the board (22.1) */
+  color: var(--skin-label);                       /* 7:1 (22.1) */
+  font-size: calc(6 * var(--vmin));                /* the cap-height floor of 22.2; the label sits in a line box of 1.15 */
+  line-height: 1.15;
+  font-weight: 600;
+  white-space: pre-line;           /* the fixed line break of TARGET_LABEL_LINES, never re-wrapped (10.3) */
+  transition: opacity var(--skin-fade-ms) ease, box-shadow var(--skin-fade-ms) ease;
+}
+
+.planchette-target[data-chargeable="false"] {
+  cursor: default;
+}
+
+/* The Target that appeared under the resting pointer waits for the pointer to leave (7.13) and shows it: a dashed
+ * border in the same pewter, a distinct static cue — held looks nothing like charging, and nothing like dead
+ * (accessibility.md: every state has a visible cue; icu-nurse second pass, finding 5). */
+.planchette-target[data-arrival-held="true"] {
+  border-style: dashed;
+}
+
+/* The card's OK with nothing steering: selection is off, so the tile quiets — dimmer frame, no glow — while its word
+ * keeps its full ink and its measured contrast (icu-nurse second pass, finding 4). */
+.planchette-target[data-target="orientation-ok"][data-chargeable="false"] {
+  border-color: color-mix(in srgb, var(--skin-target-border) 55%, transparent);
+  box-shadow: none;
+}
+
+/* Two-line clinical action tiles keep generous breathing room inside their borders. */
+.planchette-target[data-target="pain-change-number"],
+.planchette-target[data-target="pain-not-now"],
+.planchette-target[data-target="pain-kind-not-sure"],
+.planchette-target[data-target="pain-skip-amount"] {
+  font-size: calc(4.8 * var(--vmin));
+  text-align: left;
+}
+
+/* Spec 4: Level 3 instant local completion targets (AI-1, AI-2). */
+.planchette-target[data-target^="suggest-"] {
+  font-size: calc(4.2 * var(--vmin));
+}
+
+/* Spec 4: non-English Level 2/3 labels keep clean breathing room inside fixed LAY-1 rectangles. */
+.planchette-board[data-lang="fr"] .planchette-target,
+.planchette-board[data-lang="es"] .planchette-target {
+  font-size: calc(4.8 * var(--vmin));
+}
+
+/* Spec 4: Night_Mode warm dim palette (NGT-1, SKN-5): overrides inline skin tokens with low warm amber light, zero motion. */
+.planchette-board[data-night="asleep"],
+.planchette-board[data-night="checking"] {
+  --skin-board: #080604 !important;
+  --skin-message-panel: #120D08 !important;
+  --skin-label: #C99C61 !important;
+  --skin-message-text: #C99C61 !important;
+  --skin-text: #9C794C !important;
+  --skin-target-border: #8A693E !important;
+  --skin-pointer: #B8874A !important;
+  --skin-charge-ring: #D4A15E !important;
+  /* The window's cold pieces warm with the room (NGT-1; nurse review of the one-skin board): the moon, the frost
+   * and the brass were still cold blue-white on the sleep screen. */
+  --skin-moonlight: #7A6A52 !important;
+  --skin-brass: #A8844F !important;   /* the Target rims are cut from the brass: warm and dim, and still 3:1 on the night glass */
+  /* REST keeps the quietest voice of the palette and still owes 4.5:1 (22.1). #6E5434 never paid it: 2.85:1 on the flat
+   * night board it was drawn for, 2.68:1 on the painted pane (measured, when the battery first read night). */
+  --skin-rest: #9D7F4E !important;
+  background: #080604 !important;
+  animation: none !important;
+}
+
+/* Night is still (NGT-1): nothing moves, down to a candle's breath. The root's own rule reached none of the pieces. */
+.planchette-board[data-night="asleep"] *,
+.planchette-board[data-night="asleep"] *::before,
+.planchette-board[data-night="asleep"] *::after,
+.planchette-board[data-night="checking"] *,
+.planchette-board[data-night="checking"] *::before,
+.planchette-board[data-night="checking"] *::after {
+  animation: none !important;
+}
+
+.planchette-board[data-night="asleep"] .planchette-target[data-target="wake"] {
+  border-color: var(--skin-target-border);
+  color: var(--skin-label);
+}
+
+/* The Charge_Ring: an SVG arc over the Target, no numbers (7.8, 22.5). Drawn by board.dom.ts. */
+.planchette-charge-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity var(--skin-fade-ms) ease;
+}
+
+.planchette-charge-ring path {
+  fill: none;
+  stroke: var(--skin-charge-ring);
+  /* Board_Units, like the viewBox: about 16 px at 1366x768, and even on both axes because the viewBox matches the
+     tile's own proportions. */
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The selected cue: a thick outline, and the text change to the cue lines (7.9, 22.5). */
+.planchette-target[data-selected="true"] {
+  box-shadow: 0 0 0 6px var(--skin-target-border);
+}
+
+/* ---- The word REST: not a Target (7.11, 7.12) ---- */
+
+.planchette-rest {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: var(--skin-rest);        /* the quieter REST token, 4.5:1 (22.1) */
+  font-size: calc(5 * var(--vmin));
+  line-height: 1;
+  font-weight: 600;
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+
+/* Re_Arm (9.6) holds every Target until the pointer has rested here, and nothing said so: the Targets looked ready and
+ * nothing charged (the owner). While it holds with the pointer away, the word takes the label's full ink and
+ * the way in is said under it, in the same ink, inside the Rest_Zone. A static cue: no motion. */
+.planchette-rest[data-calling="true"] {
+  color: var(--skin-label);
+}
+
+.planchette-rest-line {
+  position: absolute;
+  transform: translateX(-50%);
+  max-width: calc(26 * var(--vmin));
+  color: var(--skin-label);
+  font-size: calc(3.2 * var(--vmin));
+  line-height: 1.15;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---- The Message_Strip, the Spelling_Line ---- */
+
+.planchette-strip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--skin-message-panel);
+  color: var(--skin-message-text);   /* 7:1 against the panel (22.1) */
+  font-weight: 600;
+  white-space: pre-line;
+  /* The size (font-size) and the rectangle are inline styles from the model; only the change is eased here. */
+  transition: font-size var(--skin-fade-ms) ease, opacity var(--skin-fade-ms) ease,
+    top var(--skin-fade-ms) ease, left var(--skin-fade-ms) ease, width var(--skin-fade-ms) ease,
+    height var(--skin-fade-ms) ease;
+}
+
+.planchette-spelling {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  font-size: calc(5 * var(--vmin));               /* 14.8, 22.2 */
+  line-height: 1.15;
+  color: var(--skin-text);
+  border-bottom: 2px solid var(--skin-target-border);
+  white-space: pre;
+}
+
+/* The caret where the next letter goes (14.8). A steady block, never blinking (22.3). */
+.planchette-caret {
+  display: inline-block;
+  width: 0.6ch;
+  align-self: stretch;
+  background: var(--skin-text);
+}
+
+/* ---- The pause message and the Alert_Panel ---- */
+
+.planchette-pause,
+.planchette-alert {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1 * var(--vmin));
+  text-align: center;
+  background: var(--skin-message-panel);
+  color: var(--skin-message-text);
+  transition: opacity var(--skin-fade-ms) ease;
+}
+
+/* The alert carries one static accent, so a nurse at the glass can tell it from a pause at a glance (icu-nurse review,
+   finding 11): a heavier rim, no flash, no sound change, in every skin. */
+.planchette-alert {
+  border: 3px solid var(--skin-target-border);
+}
+
+/* The pause message, the Alert_Panel and the calibration view own the bottom band they stand in: each "may cover needs,
+   letters or the strip" (spec first-slice 1.11). Before this change they had no z-index of their own, so they stood in the
+   panel layer under the Target layer (z 9), and on Levels 2 and 3 — whose letters and lowest needs reach the band — the
+   tiles were painted over the calibration prompt ("BTurn your head…") and over a pause message. Each now stands over the
+   Target layer (9), the vignette (10), the slip (13) and the demo mirror (14); under the live preview (20), the drawer (40)
+   and the pointer (50). The Unconfirmed_Notices go one step higher still: they stood over a pause message by the order of
+   the document alone (17.11 as amended: shown whenever no Alert_Panel holds the band), and must keep doing so. The strip
+   is left where it is: its swollen state is measured with the plates beside it. */
+.planchette-pause,
+.planchette-alert,
+.planchette-calibration {
+  z-index: 16;
+}
+
+.planchette-notices {
+  z-index: 17;
+}
+
+.planchette-pause .planchette-reason {
+  font-size: calc(8 * var(--vmin));               /* the doorway size (8.6, 22.2) */
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+/* The reason shown in the top-centre band beside an Alert_Panel takes 7vmin (8.6 as amended, 22.2). */
+.planchette-pause[data-placement="top-centre"] .planchette-reason {
+  font-size: calc(7 * var(--vmin));
+}
+
+/* The pause message in the band's lower slot keeps its doorway size but tightens its gap, so the camera
+   sign above it keeps its own rows (layout.ts's doorway rule). */
+.planchette-pause[data-placement="bottom-low"] {
+  gap: calc(0.3 * var(--vmin));
+}
+
+/* ---- The camera's doorway pieces (spec camera-calibration; Requirements 3.5, 5.1, 6.3, 7.1) ---- */
+
+.planchette-camera-sign {
+  /* "Camera on" at the doorway standard (5.1, blocker 2): 7vmin or more, in the band's top slot. */
+  font-size: calc(7 * var(--vmin));
+  line-height: 1.15;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--skin-message-panel);
+  color: var(--skin-message-text);
+  white-space: nowrap;
+}
+
+.planchette-cannot-call {
+  /* "The board cannot call. Use the call button." at 8vmin or more (3.5, blocker 1). */
+  font-size: calc(8 * var(--vmin));
+  line-height: 1.15;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--skin-message-panel);
+  color: var(--skin-message-text);
+  white-space: pre-line;
+}
+
+.planchette-calibration {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(0.5 * var(--vmin));
+  text-align: center;
+  background: var(--skin-message-panel);
+  color: var(--skin-message-text);
+}
+
+.planchette-calibration-word-row {
+  display: flex;
+  align-items: center;
+  gap: calc(3 * var(--vmin));
+}
+
+.planchette-calibration-arrow {
+  width: calc(8 * var(--vmin));                   /* the arrow at the word's size (7.1) */
+  height: calc(8 * var(--vmin));
+}
+
+.planchette-calibration-arrow path {
+  fill: none;
+  stroke: var(--skin-message-text);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.planchette-calibration-word,
+.planchette-calibration-number,
+.planchette-calibration-big {
+  font-size: calc(8 * var(--vmin));               /* the pause-message size (7.1) */
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.planchette-calibration-patient,
+.planchette-calibration-small {
+  font-size: calc(4.5 * var(--vmin));
+  line-height: 1.2;
+}
+
+.planchette-calibration-nurse {
+  font-size: calc(3 * var(--vmin));
+  line-height: 1.2;
+}
+
+/* The live preview (6.1): the camera's own picture, with its reason line at the top edge. The picture is
+   mirrored, so the patient's right is the screen's right, as the pointer's yaw convention moves it. */
+.planchette-preview {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: var(--skin-message-panel);
+  color: var(--skin-message-text);
+  z-index: 20;
+}
+
+.planchette-preview .planchette-preview-reason {
+  font-size: calc(2.5 * var(--vmin));
+  line-height: 1.2;
+  text-align: center;
+  padding: calc(2 * var(--ui-px)) calc(4 * var(--ui-px));
+}
+
+.planchette-preview .planchette-preview-video {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.planchette-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scaleX(-1);
+}
+
+.planchette-pause .planchette-detail,
+.planchette-alert .planchette-detail {
+  font-size: calc(3 * var(--vmin));
+  line-height: 1.2;
+}
+
+.planchette-alert .planchette-alert-name {
+  font-size: calc(8 * var(--vmin));               /* the urgent name at the doorway size (11.1, 22.2) */
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+/* The Unconfirmed_Notices on the Board (17.11 as amended). One line per notice, CAN'T BREATHE first. */
+.planchette-notices {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--skin-text);
+  font-size: calc(4 * var(--vmin));               /* the 4vmin floor of 17.11 as amended */
+  line-height: 1.2;
+  transition: opacity var(--skin-fade-ms) ease;
+}
+
+/* ---- The Nurse_Drawer ---- */
+
+.planchette-nurse-drawer {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1.2 * var(--vmin));
+  background: var(--skin-message-panel);
+  color: var(--skin-text);
+  z-index: 40;
+  transition: opacity var(--skin-fade-ms) ease;
+}
+
+/*
+ * The drawer holds every control at once (17.3), and at 1366x768 its bottom band is only about 276 CSS px tall:
+ * more than sixteen controls, six profile descriptions, the notices and the disclaimer do not fit. The drawer
+ * therefore scrolls inside its own rectangle instead of spilling over the board, where the spilled part would both
+ * cover Targets it must not cover (17.7) and swallow clicks meant for its own buttons. The nurse reaches any
+ * control with two clicks and then a scroll, which gloves handle better than a wall of tiny buttons.
+ */
+.planchette-nurse-drawer {
+  overflow: hidden;
+  justify-content: flex-start;
+  padding: calc(6 * var(--ui-px)) calc(10 * var(--ui-px));
+  gap: calc(6 * var(--ui-px));
+}
+
+/* Non-scrolling Alert Acknowledge bar pinned above the drawer tabs whenever an Alert is active (blocker 7). */
+.planchette-drawer-alert-bar {
+  flex: 0 0 auto;
+  width: 100%;
+  display: none;
+  justify-content: center;
+}
+
+.planchette-drawer-alert-bar .planchette-pinned-acknowledge {
+  width: 100%;
+  border-width: 3px;
+}
+
+/* One-click Nurse_Drawer tabs (Board | Ask | Log). */
+.planchette-drawer-tabs {
+  flex: 0 0 auto;
+  width: 100%;
+  display: none;
+  gap: calc(8 * var(--ui-px));
+  justify-content: center;
+}
+
+/* The drawer's head: the tabs in the middle, and Close at the right end. Until then the only ways out were
+ * the handle up in the top bar and Escape, and the owner, trying the board, found the drawer hard to close. The tabs
+ * stay centred on the drawer: Close is taken out of their row's flow, so it costs no height. */
+.planchette-drawer-head {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: calc(46 * var(--ui-px));               /* Close's own height, so the head stands even where there are no tabs */
+}
+
+.planchette-drawer-head .planchette-drawer-tabs {
+  width: 100%;
+}
+
+.planchette-drawer-close {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: calc(8 * var(--ui-px)) calc(14 * var(--ui-px));
+}
+
+.planchette-drawer-tab[data-active="true"] {
+  box-shadow: inset 0 -3px 0 var(--skin-label);
+}
+
+.planchette-drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--ui-px));
+}
+
+.planchette-drawer-pane {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--ui-px));
+  width: 100%;
+}
+
+.planchette-drawer-ask-presets,
+.planchette-drawer-ask-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--ui-px));
+  justify-content: center;
+  width: 100%;
+}
+
+.planchette-drawer-ask-form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--ui-px));
+  width: 100%;
+  align-items: center;
+}
+
+.planchette-ask-input,
+.planchette-ask-choice-input {
+  font: inherit;
+  font-size: calc(16 * var(--ui-px));
+  min-height: calc(44 * var(--ui-px));
+  padding: calc(6 * var(--ui-px)) calc(10 * var(--ui-px));
+  background: var(--skin-board);
+  color: var(--skin-label);
+  border: 2px solid var(--skin-target-border);
+}
+
+.planchette-ask-input {
+  width: min(100%, calc(640 * var(--ui-px)));
+}
+
+.planchette-ask-choice-input {
+  width: calc(180 * var(--ui-px));
+}
+
+.planchette-ask-warning {
+  color: var(--skin-charge-ring);
+  font-size: calc(16 * var(--ui-px));
+}
+
+.planchette-drawer-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--ui-px));
+  width: 100%;
+  text-align: left;
+}
+
+.planchette-log-entry {
+  font-size: calc(16 * var(--ui-px));
+  line-height: 1.3;
+  color: var(--skin-text);
+}
+
+.planchette-log-entry[data-demo="true"] {
+  opacity: 0.72;
+}
+
+/* ---- Spec 3: Mode prompt (Pain_Flow / Ask_Mode) and Orientation_Card ---- */
+
+.planchette-mode-prompt {
+  position: absolute;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(0.6 * var(--vmin)) calc(1.2 * var(--vmin));
+  background: var(--skin-message-panel);
+  color: var(--skin-message-text);
+  border: 2px solid var(--skin-target-border);
+  font-size: calc(5.2 * var(--vmin));
+  line-height: 1.15;
+  font-weight: 600;
+  transition: opacity var(--skin-fade-ms) ease;
+}
+
+.planchette-orientation-clock {
+  position: absolute;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(0.6 * var(--vmin)) calc(1 * var(--vmin));
+  background: var(--skin-message-panel);
+  color: var(--skin-message-text);
+  border: 2px solid var(--skin-target-border);
+  font-size: calc(6 * var(--vmin));               /* >= 6vmin readable without glasses (nurse item 17) */
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.planchette-orientation-body {
+  position: absolute;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(0.8 * var(--vmin));
+  text-align: center;
+  padding: calc(1 * var(--vmin)) calc(2 * var(--vmin));
+  background: var(--skin-message-panel);
+  color: var(--skin-message-text);
+  border: 2px solid var(--skin-target-border);
+}
+
+/* The status-hint card packs a little tighter: its doorway line is taller than the action hint, and the camera
+ * state's fix under the way in stays inside the card (icu-nurse second pass, finding 4). */
+.planchette-orientation-body[data-status="true"] {
+  gap: calc(0.4 * var(--vmin));
+}
+
+.planchette-orientation-body[data-status="true"] .planchette-demo-entry {
+  margin-top: 0;
+}
+
+.planchette-orientation-place {
+  font-size: calc(6 * var(--vmin));
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.planchette-orientation-tube {
+  font-size: calc(4.5 * var(--vmin));
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.planchette-orientation-hint {
+  font-size: calc(4 * var(--vmin));
+  line-height: 1.2;
+  color: var(--skin-text);
+}
+
+/* The card's status hint — the camera's words ("The camera is off. Selection is off."), shown while nothing steers the
+ * board — reads from the doorway and from a metre without glasses (Req 8.6, SAF-8; icu-nurse second pass,
+ * finding 4). The action hint stays at its card size; the tighter line and gap keep the fix line inside the card. */
+.planchette-orientation-hint[data-status="true"] {
+  font-size: calc(6 * var(--vmin));
+  line-height: 1.1;
+  margin-bottom: calc(-0.3 * var(--vmin));
+  font-weight: 600;
+}
+
+/* The one-click way in beside the wake-up card (TRY_IT): the mouse, and a simulated patient. Click-only, labelled
+ * as such, and drawn as a light frame — not the dark plate of a Target — so a waking patient never reads it as one. */
+.planchette-try-it {
+  position: absolute;
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: calc(1.2 * var(--vmin));
+  padding: calc(1.6 * var(--vmin)) calc(2.2 * var(--vmin));
+  border: 2px solid color-mix(in srgb, var(--skin-target-border) 55%, transparent);
+  border-radius: calc(1.2 * var(--vmin));
+  background: color-mix(in srgb, var(--skin-board) 82%, transparent);
+  pointer-events: auto;
+}
+
+.planchette-try-it-label,
+.planchette-try-it-how {
+  font-size: calc(16 * var(--ui-px));
+  line-height: 1.2;
+  color: var(--skin-text);
+}
+
+.planchette-try-it-how {
+  margin-top: calc(-0.6 * var(--vmin));
+}
+
+.planchette-try-it button {
+  font: inherit;
+  font-weight: 700;
+  min-height: calc(44 * var(--ui-px));
+  padding: calc(0.8 * var(--vmin)) calc(1.6 * var(--vmin));
+  border-radius: calc(0.8 * var(--vmin));
+  cursor: pointer;
+}
+
+/* The mouse is the way in a judge takes, so it is the one lit control in the panel: moonlit glass under an ivory edge,
+ * in the board's own silver. It was the charge ring's amber, and read as the retired gold UI (the owner:
+ * "back to gold or what?? need to fit the theme"). The ivory label clears 7:1 on the lit glass. */
+.planchette-try-it .planchette-try-it-mouse {
+  font-size: calc(3.4 * var(--vmin));
+  color: var(--skin-label);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--skin-moonlight) 24%, var(--skin-board)) 0%,
+    color-mix(in srgb, var(--skin-moonlight) 10%, var(--skin-board)) 100%
+  );
+  border: 2px solid var(--skin-target-border);
+  box-shadow:
+    0 0 calc(1.4 * var(--vmin)) color-mix(in srgb, var(--skin-moonlight) 38%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--skin-label) 30%, transparent);
+  transition: box-shadow var(--skin-fade-ms) ease, background var(--skin-fade-ms) ease;
+}
+
+.planchette-try-it .planchette-try-it-mouse:hover {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--skin-moonlight) 30%, var(--skin-board)) 0%,
+    color-mix(in srgb, var(--skin-moonlight) 14%, var(--skin-board)) 100%
+  );
+  box-shadow:
+    0 0 calc(2.2 * var(--vmin)) color-mix(in srgb, var(--skin-moonlight) 55%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--skin-label) 40%, transparent);
+}
+
+.planchette-try-it .planchette-try-it-ghost {
+  font-size: calc(2.6 * var(--vmin));
+  color: var(--skin-label);
+  background: transparent;
+  border: 2px solid var(--skin-target-border);
+}
+
+.planchette-try-it button:focus-visible {
+  outline: 3px solid var(--skin-label);
+  outline-offset: 2px;
+}
+
+/* The demo's way in under the wake-up card's words: nurse-control sized buttons (3.7, 17.8), a Demo_Session only. The
+ * language in use is marked, not disabled: it stays in the Tab order and says which one is on. */
+.planchette-demo-entry {
+  display: none;
+  flex-wrap: wrap;
+  gap: calc(0.8 * var(--vmin));
+  margin-top: calc(0.6 * var(--vmin));
+}
+
+/* The plain label over the click-only row (finding 4, CND-50): it says these buttons take a click, so a waking
+ * patient never reads them as head-tracking Targets beside "Move your head to OK to start." */
+.planchette-demo-entry-label {
+  font-size: calc(16 * var(--ui-px));
+  line-height: 1.2;
+  color: var(--skin-text);
+  text-align: left;
+}
+
+.planchette-demo-entry button,
+.planchette-pause-camera button {
+  font: inherit;
+  font-size: calc(16 * var(--ui-px));
+  font-weight: 600;
+  min-width: calc(44 * var(--ui-px));
+  min-height: calc(44 * var(--ui-px));
+  padding: calc(6 * var(--ui-px)) calc(14 * var(--ui-px));
+  color: var(--skin-label);
+  background: transparent;
+  border: 2px solid var(--skin-target-border);
+  border-radius: calc(0.4 * var(--vmin));
+  cursor: pointer;
+  pointer-events: auto;              /* the panel layer passes clicks through (board.dom.ts); a control takes them */
+}
+
+/* The camera's sentence beside Start camera (CAM-1, 2.1; icu-nurse review, finding 5). Nurse text: 16 px or more (17.8). */
+.planchette-demo-entry-privacy {
+  font-size: calc(16 * var(--ui-px));
+  line-height: 1.2;
+  color: var(--skin-text);
+  text-align: left;
+}
+
+/* The camera's message and fix in one line under the way in, while nothing steers the board and the camera is off (3.2,
+ * 8.6; finding 4). */
+.planchette-orientation-nurse-line {
+  display: none;
+  margin: 0;
+  font-size: calc(16 * var(--ui-px));
+  line-height: 1.2;
+  color: var(--skin-text);
+}
+
+/* The pause panel's camera row: Start camera with the camera's sentence, while the panel's message names it (CAM-1). */
+.planchette-pause-camera {
+  display: none;
+  align-items: center;
+  gap: calc(1.4 * var(--vmin));
+  margin-top: calc(0.6 * var(--vmin));
+}
+
+.planchette-demo-entry button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.planchette-demo-entry button:focus-visible,
+.planchette-pause-camera button:focus-visible {
+  outline: 3px solid var(--skin-target-border);
+  outline-offset: 1px;
+}
+
+/* ---- Bedside handover print sheet (SAF-10, Requirement 5.5): hidden on screen, sole output in @media print ---- */
+
+.planchette-print-handover {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    background: white;
+    color: black;
+  }
+
+  .planchette-board {
+    display: none !important;
+  }
+
+  .planchette-print-handover {
+    display: block;
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    color: black;
+    background: white;
+    padding: 16px;
+  }
+
+  .planchette-print-header {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+
+  .planchette-print-meta,
+  .planchette-print-empty {
+    font-size: 14px;
+    margin: 0 0 10px 0;
+  }
+
+  .planchette-print-list {
+    margin: 0 0 12px 0;
+    padding-left: 20px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+}
+
+.planchette-nurse-drawer p,
+.planchette-nurse-drawer .planchette-nurse-line {
+  margin: 0;
+  font-size: calc(16 * var(--ui-px));                /* drawer text at 16 px or more (17.8) */
+  line-height: 1.3;
+}
+
+.planchette-nurse-drawer button {
+  font: inherit;
+  font-size: calc(16 * var(--ui-px));
+  font-weight: 600;
+  min-width: calc(44 * var(--ui-px));                /* 3.7 */
+  min-height: calc(46 * var(--ui-px));               /* 46 so the drawn box clears 44 with the border inside it (a11y review) */
+  padding: calc(8 * var(--ui-px)) calc(16 * var(--ui-px));
+  color: var(--skin-label);
+  background: transparent;
+  border: 2px solid var(--skin-target-border);
+  cursor: pointer;
+}
+
+.planchette-nurse-drawer button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* The drawer's lists scroll inside the drawer rather than growing it past its rectangle. */
+.planchette-drawer-controls,
+.planchette-drawer-profiles,
+.planchette-drawer-lines {
+  flex: 0 0 auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+/* The controls wrap into rows, so sixteen of them take a handful of lines inside the scrolling drawer. */
+.planchette-drawer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--ui-px));
+  justify-content: center;
+  width: 100%;
+}
+
+/* The camera's sentence (CAM-1) takes a row of its own, right under Start camera and Stop camera (icu-nurse review,
+ * finding 5). */
+.planchette-drawer-controls .planchette-camera-explanation {
+  flex-basis: 100%;
+  text-align: center;
+}
+
+.planchette-drawer-profiles {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--ui-px));
+  width: 100%;
+  font-size: calc(16 * var(--ui-px));
+}
+
+/* The camera picker's rows (4.1): one row per video input, like the demo pointer's list. */
+.planchette-drawer-devices {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--ui-px));
+  width: 100%;
+  font-size: calc(16 * var(--ui-px));
+}
+
+/*
+ * Inside the drawer only controls take the mouse. A layout row, a description or a line of text must never sit
+ * between the nurse's click and the button it was aimed at (17.4: every control reachable in at most two clicks).
+ */
+.planchette-nurse-drawer,
+.planchette-nurse-drawer * {
+  pointer-events: none;
+}
+
+.planchette-nurse-drawer button,
+.planchette-nurse-drawer button *,
+.planchette-nurse-drawer input,
+.planchette-nurse-drawer .planchette-drawer-body {
+  pointer-events: auto;
+}
+
+/* ---- Candlelight's drawn pieces (src/skins/candlelight.dom.ts) ----
+ * Decoration only: aria-hidden, click-through, no Target and no rectangle from layout.ts (LAY-1). All of it is
+ * display:none unless data-skin is "candlelight", so Ward draws none of it; candlelight.css gives it its light. */
+.planchette-candle-backdrop,
+.planchette-candle-vignette,
+.planchette-candle-backdrop > *,
+.planchette-candle-backdrop .planchette-candle-slab > *,
+.planchette-candle-pool,
+.planchette-candle-mist,
+.planchette-candle-slip {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+
+.planchette-candle-backdrop {
+  z-index: 0;                      /* first in the document: every Target and panel paints over it */
+  overflow: hidden;
+}
+
+/* An svg keeps its intrinsic 300x150 under inset alone, so the grain needs its size said. */
+.planchette-candle-backdrop .planchette-candle-wood {
+  width: 100%;
+  height: 100%;
+}
+
+.planchette-candle-vignette {
+  z-index: 10;                     /* over the board and its Targets, under the panels (z 20, 40) and the pointer (z 50) */
+}
+
+/* The target layer paints above the backdrop and the mist (spec candlelight-costume, CND-16): a plate keeps its own face,
+   and no label's background is lightened by the mist, which is seen on the wood between the Targets. */
+.planchette-target-layer {
+  z-index: 9;
+}
+
+/* The mist at the board's edges and the pool of candlelight that follows the planchette both paint UNDER the Targets
+   (spec candlelight-costume, CND-12, CND-16): they light the wood between the plates, and a plate keeps its own face, so no
+   label's background is tinted by them and every label holds its contrast with the pool on it (measured: scripts/skin-contrast.mjs). */
+.planchette-candle-mist,
+.planchette-candle-pool {
+  z-index: 5;
+}
+
+.planchette-candle-slip {
+  z-index: 13;
+}
+
+/* The demo mirror's slot (spec candlelight-costume, CND-19): its own layer, over the board and under the panels. The lazy
+   module fills it on a demo link only, and the renderer shows it only while the model allows. */
+.planchette-candle-mirror-slot {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  z-index: 14;
+}
+
+.planchette-pointer .planchette-planchette-shape,
+.planchette-charge-ember,
+.planchette-charge-ember-core {
+  display: none;
+}
+
+/* ---- The pointer ---- */
+
+.planchette-pointer {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 50;
+  /* The position is inline, from the model's Board_Units. Ward draws a plain dot at the aiming point. */
+}
+
+.planchette-pointer .planchette-pointer-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: calc(2.2 * var(--vmin));
+  height: calc(2.2 * var(--vmin));
+  border-radius: 50%;
+  background: var(--skin-pointer);   /* 3:1 against the board (22.1) */
+}
+
+/* ---- The Narrow_Screen view (3.8): the message takes the place of the Targets ---- */
+
+.planchette-board[data-narrow="true"] .planchette-target,
+.planchette-board[data-narrow="true"] .planchette-rest,
+.planchette-board[data-narrow="true"] .planchette-rest-line,
+.planchette-board[data-narrow="true"] .planchette-spelling {
+  display: none;
+}
+
+/* ---- Calm motion ---- */
+
+/* Ward has no decorative motion; Candlelight's candle glow is its own animation in its own file. The only moving
+   parts on the board are the pointer and the Charge_Ring, which the renderer updates per frame. */
+
+@media (prefers-reduced-motion: reduce) {
+  .planchette-board,
+  .planchette-line,
+  .planchette-target,
+  .planchette-charge-ring,
+  .planchette-strip,
+  .planchette-pause,
+  .planchette-alert,
+  .planchette-notices,
+  .planchette-nurse-drawer {
+    transition: none;
+  }
+}

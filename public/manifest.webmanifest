@@ -1,0 +1,10 @@
+{
+  "name": "PLANCHETTE",
+  "short_name": "PLANCHETTE",
+  "description": "Hands-free talking board for awake ICU patients who cannot speak or use their hands. A prototype, not a medical device.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0F14",
+  "theme_color": "#0B0F14",
+  "orientation": "landscape"
+}
