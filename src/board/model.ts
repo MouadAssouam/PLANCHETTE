@@ -1168,9 +1168,12 @@ export function buildScreen(input: ScreenInput): ScreenModel {
     && !spellingHasText && !calibrationOwnsBand && mode !== 'orientation' && mode !== 'night'
     ? { rect: cameraSignRect(W), text: CAMERA_SIGN }
     : null;
-  // CAM-6: never show the live preview on the Orientation_Card, Night_Mode, or an alert screen.
+  // CAM-6: never show the live preview on the Orientation_Card, Night_Mode, or an alert screen — and (6.2 as
+  // amended) never on the Pain_Flow or Ask_Session screens, where the patient is answering and a picture standing
+  // over the pain scale's top or an ask choice would silence exactly those answers. An adjustment left running
+  // waits on the board and comes back when the board does.
   const preview = camera !== null && camera.previewShown && !alertActive && !env.pausedForCare
-    && mode !== 'orientation' && mode !== 'night'
+    && mode === 'board'
     ? { rect: previewRect(W), reason: camera.drawerPreview === true ? PREVIEW_DRAWER_REASON : PREVIEW_REASON }
     : null;
 

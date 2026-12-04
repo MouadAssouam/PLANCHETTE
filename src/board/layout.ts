@@ -514,9 +514,21 @@ export function calibrationViewRect(widthUnits: number): Rect { return pauseMess
 /**
  * The live preview's rectangle (Requirement 6.1, 6.3): the camera's own picture, shown only while the nurse adjusts
  * it or a Calibration_Session runs, with its reason line inside the top edge. It clears the protected Targets (all
- * at x <= 121 or y <= 34) and covers only needs and letters, which do not charge under it while it shows (1.11).
+ * at x <= 121 or y <= 34), every coexisting panel (the doorway band's owners, the spelling line, the strips) and
+ * the Rest_Zone with its mirror, and never shows on the pain or ask screens (6.2 as amended), where it once covered
+ * the top of the pain scale and an ask choice.
+ *
+ * The board has no free rectangle of usable size above the doorway band — the needs column (x 129..160), the
+ * letters' legs, YES, NO and REST fill every band of y 36..64 — so the preview sits on the right column's first
+ * row and covers the least it can: on Level 2 page 1 MOVE ME and on page 2 THE TUBE (one need per page), and on
+ * Level 3 the letters P, Q, U, V and Z (the right leg's first two rows). LIGHTS (the owner's report: the picture
+ * stood on it), TOILET, every other need and every other letter stay visible and charging, and Level 1 loses
+ * nothing. The height stops 0.25 above LIGHTS' row (y 54.25); shrinking further to free Q and V (row 2 begins at
+ * y 49.2) would leave a picture about seven units tall — too small for the nurse to aim a camera with — so the
+ * five letters are the price of a picture that works. The width is the needs column's own 31, so the covered tile
+ * and the picture line up.
  */
-const PREVIEW_REF: Rect = { x: 122, y: 36, w: 38, h: 28 };
+const PREVIEW_REF: Rect = { x: 129, y: 36, w: 31, h: 18 };
 export function previewRect(widthUnits: number): Rect { return atWidth(PREVIEW_REF, widthUnits); }
 
 /**

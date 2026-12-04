@@ -15,14 +15,18 @@ import { startSkins } from '../skins/skin.ts';
 import { buildScreen, EMPTY_STRIP, NO_PAUSE_MESSAGE, restMirrorRect, type ScreenInput } from './model.ts';
 import { NO_NURSE_INPUT } from './model.ts';
 import {
-  REFERENCE_WIDTH_UNITS, FACE_CAPTION_UNITS, FACE_FRAME_UNITS, calibrationViewRect, confirmRect, faceWindowIn, messageStripRect,
-  nurseDrawerRect, pauseMessageRect, previewRect,
-  rectsForLevel, restWordAnchor, restZone, spellingLineRect, targetRect,
+  REFERENCE_WIDTH_UNITS, FACE_CAPTION_UNITS, FACE_FRAME_UNITS, calibrationViewRect, confirmRect, faceWindowIn,
+  level3CompletionTargets, messageStripRect, nurseDrawerRect, pauseMessageRect, previewRect,
+  rectsForLevel, restWordAnchor, restZone, spellingLineRect, targetRect, wakeTargetRect,
 } from './layout.ts';
 
 const W = REFERENCE_WIDTH_UNITS;
 const ENV: EngineEnv = { tabHidden: false, narrowScreen: false, pausedForCare: false, careEndsAtMs: null, hasInput: true, soundUnlocked: true };
 const SEED = 3402;
+
+/** True when the two rectangles share any area (the model's own rule: touching edges do not cover). */
+const covers = (a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }): boolean =>
+  a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
 /** A Candlelight demo session, the only kind a mirror may show in. */
 const candle = (): ScreenInput['skin'] => startSkins({ demoSession: true, addressCandlelight: true });
@@ -139,8 +143,30 @@ describe('CND-19 the demo mirror stands on a demo link in Candlelight — the Re
     // the pause message, the calibration view.
     const panels = [nurseDrawerRect(W), messageStripRect(W, 'steady'), messageStripRect(W, 'swell'), spellingLineRect(W), pauseMessageRect(W), calibrationViewRect(W)];
     for (const p of panels) expect(gapOf(r, p)).toBeGreaterThanOrEqual(0);
-    // And it keeps the live preview's place free — the rectangle that covers plates and letters while the camera adjusts.
+    // And it keeps the live preview's place free — the rectangle that covers one need and, on Level 3, three
+    // letters while the camera adjusts (its covered set is pinned in its own test below).
     expect(gapOf(r, previewRect(W))).toBeGreaterThanOrEqual(2 - 1e-9);
+  });
+
+  it('the live preview covers the least it can on the board: one Level 2 need per page, five letters on Level 3, nothing on Level 1', () => {
+    // The owner's report: the picture used to stand on MOVE ME and LIGHTS. The board has no free rectangle of
+    // usable size above the doorway band (the needs column, the letters' legs, YES, NO and REST fill every band of
+    // y 36..64), so the preview sits on the right column's first row, and this test pins exactly what that
+    // sacrifice is. The pain and ask screens cannot avoid sharing this space — the amount scale's 7 to 10 and the
+    // second ask slot sit in the same corner — which is why the model refuses the preview there outright
+    // (6.2 as amended, pinned in model.test.ts); geometry cannot make that separation.
+    const r = previewRect(W);
+    const covered = (entries: readonly { readonly id: string; readonly rect: { x: number; y: number; w: number; h: number } }[]): string[] =>
+      entries.filter((e) => covers(r, e.rect)).map((e) => e.id);
+    expect(covered(rectsForLevel(1, W, 1)), 'level 1').toEqual([]);
+    expect(covered(rectsForLevel(2, W, 1)), 'level 2 page 1').toEqual(['move-me']);
+    expect(covered(rectsForLevel(2, W, 2)), 'level 2 page 2').toEqual(['the-tube']);
+    expect(covered(rectsForLevel(3, W, 1)), 'level 3').toEqual(['letter-p', 'letter-q', 'letter-u', 'letter-v', 'letter-z']);
+    // The Night_Mode wake and the Level 3 completion slot, which can show with the camera up on the board, stay clear.
+    expect(covers(r, wakeTargetRect(W)), 'wake').toBe(false);
+    for (const s of level3CompletionTargets(['rest'], W)) expect(covers(r, s.rect), s.id).toBe(false);
+    // And it stays 2 units from the mirror's locket, as the locket's test above asks.
+    expect(gapOf(r, restMirrorRect(W))).toBeGreaterThanOrEqual(2 - 1e-9);
   });
 
   it('CND-75: the face\'s window is its picture and its caption, 22 by 23.1 units, in each of its places — and never wider', () => {

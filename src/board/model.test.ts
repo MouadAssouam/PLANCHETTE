@@ -2,6 +2,8 @@
 // Pure: the engine's own initial state, the real layout and the real copy. No mocks.
 
 import { describe, expect, it } from 'vitest';
+import { createPresetAskSession } from '../ask/ask.ts';
+import { startPain } from '../pain/pain.ts';
 import {
   CALIBRATION_BUDGET_LINE, CALIBRATION_CONTINUE, CALIBRATION_ENDED_LINE, CALIBRATION_FLOOR_LINE,
   CALIBRATION_PROMPTS, CALIBRATION_SKIP_LINE, CALIBRATION_THANKS, CALIBRATION_TOO_SMALL, SELECTION_IS_OFF,
@@ -17,7 +19,7 @@ import { initialCalibrationState } from './calibration.ts';
 import type { CalibrationState } from './calibration.ts';
 import {
   activeTargets, buildScreen, EMPTY_STRIP, NO_NURSE_INPUT, NO_PAUSE_MESSAGE, pauseViewOf, showSentence,
-  stepPauseMessage, type BoardCameraInput, type NurseInput, type PauseMessageState, type ScreenInput, type ScreenModel,
+  stepPauseMessage, type BoardCameraInput, type BoardClinicalInput, type NurseInput, type PauseMessageState, type ScreenInput, type ScreenModel,
 } from './model.ts';
 import {
   cameraSignRect, cannotCallRect, confirmRect, calibrationViewRect, nurseDrawerRect, nurseHandleRect, previewRect,
@@ -841,6 +843,25 @@ describe('the recommendation and the camera controls (8.1 to 8.4, 2, 4, 6, 15)',
     for (const protectedRect of protectedRects()) {
       expect(overlaps(protectedRect, r)).toBe(false);
     }
+  });
+
+  it('6.2 as amended: the preview never shows on a Pain_Flow or Ask_Session screen; an adjustment left running waits on the board', () => {
+    // The owner's report: with the picture up, the board hid the tiles under it — on the question screens that was
+    // the pain scale's top and an ask choice, exactly the answers the patient was being asked for. The picture
+    // waits on the board and comes back when the board does.
+    const clinical = (pain: BoardClinicalInput['pain'], ask: BoardClinicalInput['ask']): BoardClinicalInput => ({
+      pain, ask, orientationOpen: false, orientationPlace: 'hospital', drawerTab: 'board', clearLogArmed: false, logEntries: [],
+    });
+    const pain = screenFor({ camera: cameraWith({ state: 'on', previewShown: true }), clinical: clinical(startPain('patient'), null) });
+    expect(pain.mode).toBe('pain');
+    expect(pain.preview).toBeNull();
+    const ask = screenFor({ camera: cameraWith({ state: 'on', previewShown: true }), clinical: clinical(null, createPresetAskSession(1, 'comfortable', 0)) });
+    expect(ask.mode).toBe('ask');
+    expect(ask.preview).toBeNull();
+    // The same inputs with no clinical screen up show it, as 6.1's own test does: the refusal is the mode's, not the flag's.
+    const board = screenFor({ camera: cameraWith({ state: 'on', previewShown: true }) });
+    expect(board.mode).toBe('board');
+    expect(board.preview).not.toBeNull();
   });
 
   it('1.11: the new doorway pieces are overlays — a Target under them does not charge', () => {
