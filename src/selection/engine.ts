@@ -50,7 +50,15 @@ export const TUNED_ENGINE: Readonly<Omit<EngineConfig, 'dwellMs' | 'restZone'>> 
   // defense needs the gate early in the ramp. The field fix is the neutral, not the threshold: recalibration is what
   // re-anchors the gate's reference (camera-calibration 7.9, amended the same evening, may no longer be interrupted
   // by this very pause).
-  heldRollDeg: 3, heldRollMs: 2000,
+  // Raised from 3 degrees after the 200-patient trial and live use showed the reading roll of a straight head
+  // crossing 3 degrees for seconds at a time (the tracker's roll estimate wanders; docs/evidence/counterexamples.md,
+  // the seed-26 entry). 3.5 degrees is the highest value Property 32 proves safe: 4.5 and 4 degrees both produced
+  // shrunk counterexamples (slow-drift, a roll ramping at 1 degree per second, sometimes starting mid-run after the
+  // drift had already carried the pointer near a Target) where the roll couples into yaw and pitch, the pointer
+  // walks onto a Target, and the dwell completes before the gate engages. At 3.5 degrees the property passes over
+  // a thousand fresh random cases. It stays inside the spec's Sideways_Roll concern size of 10 degrees, so the
+  // care signal keeps its meaning. The change is owed a nurse review like every amendment.
+  heldRollDeg: 3.5, heldRollMs: 2000,
   reArmMs: 400,
   // The offer's rest-close is quicker than Re_Arm: in active use the pauses between aims are about a second, and only
   // the tail of one is inside the Rest_Zone once the pointer's lag is paid (counterexamples.md GT-7i).

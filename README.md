@@ -200,7 +200,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173/](http://localhost:5173/). Node 22.12 or later (22 or 24 LTS).
+Open [http://localhost:5173/](http://localhost:5173/) or the deployed app at [https://planchette-navy.vercel.app/](https://planchette-navy.vercel.app/). Node 22.12 or later (22 or 24 LTS).
 
 No login and no account. After the page has loaded, nothing leaves the device: the face model is self-hosted in `public/models/`. The camera needs a secure page, and `localhost` and `https://` both count.
 
@@ -332,7 +332,7 @@ The end-to-end suite drives the board in **mouse mode** first, then through the 
 | End-to-end | 41 tests in 10 files |
 | Painted contrast | 244 measurements, none below its floor |
 | The tracker gate | one plain drawn face at 60 cm, lightest, middle and darkest tone: the face found in every frame at rest, the error at rest under 0.3° |
-| The 200-patient trial | 14.4% of 2,400 calls for help raised an alert within 60 s; the Level the board recommended was too high for all 200 patients (see below) |
+| The 200-patient trial | 14.6% of 2,400 calls for help raised an alert within 60 s; the Level the board recommended was too high for all 200 patients (see below) |
 
 **Property-based testing.** The safety rules are checked over random inputs, not only examples: any run of frames with a clock that never goes back, any point and any rectangle for the planchette's light, any head rotation through the landmarker's matrix and back within 0.1°. fast-check prints its seed when a property fails, and that seed becomes a regression test.
 
@@ -348,17 +348,17 @@ The end-to-end suite drives the board in **mouse mode** first, then through the 
 |---|---|
 | False alarms, over 2,400 calls | **0** (the first run had 1, seed 74 — fixed and measured) |
 | Alerts started without a confirm | **0** |
-| Calls for help that raised an alert within 60 s | **14.4%** of 2,400 (12 per patient, 4 on each Level); **11.2%** on the first run |
+| Calls for help that raised an alert within 60 s | **14.6%** of 2,400 (12 per patient, 4 on each Level); **11.2%** on the first run |
 | First-try calls with the face found in every frame | alert in **3.8 s** (seed 6 at minute zero — 0 of 12 on the first run, 12 of 12 now) |
 | The Level the board recommended, against the highest Level the patient could really use | too high for 200 of 200 patients (the reach bar is 90%; the best any seen patient reached is 89.7%) |
-| Patients the tracker could not see (face found in under half the frames) | 87 of 200 — their calls cannot complete, and they are part of the 14.4%; the map below says exactly who |
+| Patients the tracker could not see (face found in under half the frames) | 87 of 200 — their calls cannot complete, and they are part of the 14.6%; the map below says exactly who |
 | Face found, skin tone 8 (the second darkest) against the median tone | 27.7% against 59.2% |
 | Face found under a lamp or a night-light, against daylight | 40.8% and 41.9%, against 73.8% |
 | Face found with the camera 90 to 120 cm away, against 40 to 60 cm | 26.8% against 78.7% |
 
 The calls are counted in long runs (10 and 30 minutes) that use a faster model of the tracker, built from each patient's own measured error; that model matched the full camera run on 176 of 200 patients, and mispredicted 13 of 600 draws (2.2%), a shade above its own 2% limit. The 2,400 calls include those of the 87 patients the tracker could not see.
 Why were calls slow on the first run? Two causes, both found and fixed, and this rerun is the measurement. First, the tracker reads a turned face as slightly rolled: aiming CALL turns the head about 16 degrees, which dragged the reading roll past the 3-degree held-roll guard mid-call, and the board paused selection with the call half-made. The sweep now measures that cross-talk — degrees of roll per degree of yaw — and the pointer takes it off, the way the neutral takes the resting roll off. Second, the simulated patient aimed once and never corrected: the reading wanders a little over seconds, a frozen aim sat at the target's rim, and the patient's own tremor kept breaking the dwell there. The trial's patient now watches the pointer and steers onto the target, as a person at the board does. Seed 6 — the face the tracker found in every frame, in daylight at 54 cm — now raises the alert on all 12 calls, first try at minute zero.
-One cause is deliberately left to a design decision, with the numbers recorded: on the drawn faces the tracker's roll reading wanders by several degrees over seconds, and where it crosses the held-roll guard's 3 degrees during a two-second hold, the board pauses with a call in progress and closes any open offer. The guard is load-bearing — a genuinely held roll is a care signal, and Property 32 rejected loosening it because a slow roll can walk the pointer onto a target — so the next step is a design decision with the nurse's review behind it, not a tuning change; the measured options are in [`docs/evidence/counterexamples.md`](docs/evidence/counterexamples.md).
+One cause has been narrowed to the edge of what safety proves, and the rest is a recorded design decision: on the drawn faces the tracker's roll reading wanders by several degrees over seconds, and where it crosses the held-roll guard during a two-second hold, the board pauses with a call in progress and closes any open offer. The guard has already moved from 3 to 3.5 degrees — the highest value Property 32 proves safe (4.5 and 4 degrees both fail the property: the roll couples into the pointer's position, and a slow-enough ramp dwells on a target before a higher gate engages). Above that, the guard is load-bearing — a genuinely held roll is a care signal, and Property 32 rejected loosening it because a slow roll can walk the pointer onto a target — so the next step is a design decision with the nurse's review behind it, not a tuning change; the measured options are in [`docs/evidence/counterexamples.md`](docs/evidence/counterexamples.md).
 
 What the trial does not show: the faces are drawn, not real; the ranges of head movement, light and camera are assumptions; the simulated patient steers by a fixed rule once the pointer is near the target and always tries again; and no real patient took part.
 
@@ -395,7 +395,7 @@ The optional completion endpoint in `api/suggest.ts` is a Vercel serverless func
 - Setup time with volunteers has not been measured.
 - A screen narrower than 16:10 gets the whole board between two bars, so on a phone held upright every tile is small: the board is made for a landscape screen at the bedside.
 - A real patient's tremor has not been tried. The smoothing holds one simulated tremor (2° at 6 Hz) through a word on Level 3; a stronger or less regular one is unmeasured.
-- In the 200-patient trial, 14.4% of calls for help raised an alert within 60 s, and the Level the board recommends was still too high for every patient. Two causes were found and fixed (the tracker's yaw-to-roll cross-talk tripping the held-roll guard mid-call; aims that never corrected). The remaining one is a design conflict, measured: on the drawn faces the tracker's roll reading is a slow random walk (residual sd 2.1 degrees, lag-1 correlation 0.98 — a stationary spread of about ten degrees), and the held-roll guard sits at 3 degrees for 2 seconds, so it pauses the board mid-call on reading wander alone, and roll jumps up to 21 degrees measured on the same pass close any open offer. The guard is load-bearing (a genuinely held roll is a care signal, and Property 32 rejected loosening it because a slow roll can walk the pointer onto a target), while the raw roll channel is too noisy at that scale for any threshold — the held-roll pause needs a redesign decision (a long-horizon roll estimate, or a pointer-walk guard instead of a roll guard), and that is owed a nurse review.
+- In the 200-patient trial, 14.6% of calls for help raised an alert within 60 s, and the Level the board recommends was still too high for every patient. Two causes were found and fixed (the tracker's yaw-to-roll cross-talk tripping the held-roll guard mid-call; aims that never corrected). The third is narrowed and partly fixed: the held-roll guard moved from 3 to 3.5 degrees, the highest value Property 32 proves safe. What remains is a design conflict, measured: on the drawn faces the tracker's roll reading is a slow random walk (residual sd 2.1 degrees, lag-1 correlation 0.98 — a stationary spread of about ten degrees), and roll jumps up to 21 degrees measured on the same pass close any open offer. The guard is load-bearing (a genuinely held roll is a care signal, and Property 32 rejected loosening it because a slow roll can walk the pointer onto a target), while the raw roll channel is too noisy at that scale for any threshold — the held-roll pause needs a redesign decision (a long-horizon roll estimate, or a pointer-walk guard instead of a roll guard), and that is owed a nurse review.
 - The tracker finds darker faces, faces in dim light and faces far from the camera less often in the trial (skin tone 8: 27.7% of frames, against 59.2% for the median tone).
 - The trial's full pass of 10,000 patients has not run; the 200-patient run is the one reported.
 
