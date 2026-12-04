@@ -4,9 +4,9 @@
 
 A hands-free **talking board** for awake ICU patients who cannot speak or use their hands, built with **head tracking**, **dwell selection** and **first-person speech**.
 
-The patient turns their head, and the planchette — the board's pointer — follows it on the screen. Held on a word for the dwell time (1.5 s until calibration tunes it), the word selects itself. The board **answers yes or no**, **speaks for the patient in the first person** ("My mouth is dry."), **asks about pain place by place**, and at Level 3 **spells any word letter by letter** and says it exactly as it was spelled.
+The patient turns their head, and the planchette — the board's pointer — follows it on the screen. Held on a word for the dwell time (1.5 s), the word selects itself. The board **answers yes or no**, **speaks for the patient in the first person** ("My mouth is dry."), **asks about pain place by place**, and at Level 3 **spells any word letter by letter** and says it exactly as it was spelled.
 
-**No hands, no voice, no click.** The camera follows head movement only. Nothing is recorded or sent anywhere, and the page runs offline.
+**No hands, no voice, no click.** The camera follows head movement only. No picture and no head data is recorded or sent anywhere, and the page runs offline.
 
 **PLANCHETTE is a prototype. It is not a medical device and does not replace the hospital's call system.**
 
@@ -31,7 +31,7 @@ The patient turns their head, and the planchette — the board's pointer — fol
 <tr>
 <td>
 
-<strong>CALL and CAN'T BREATHE, each behind a confirm step.</strong> The first hold offers "YES, CALL"; a second hold on the offer raises the alert, and an offer left alone leaves a notice at the nurse handle instead.<br><br>
+<strong>CALL and CAN'T BREATHE, each behind a confirm step.</strong> The first hold offers a confirm, "YES, CALL" or "YES, CAN'T BREATHE"; a second hold on the offer raises the alert, and an offer left alone leaves a notice at the nurse handle instead.<br><br>
 
 The alert panel keeps the window on, a chime repeats gently, and the nurse acknowledges it from the nurse menu. A rolled or dropped head pauses selection, and the rest zone in the middle of the board charges nothing.
 
@@ -93,7 +93,7 @@ Every step can be skipped, and no score is ever inferred.
 
 <strong>The whole alphabet, spoken exactly as it was spelled.</strong> A to O runs up the left of the board and P to Z down the right, with SPEAK, DELETE and SPACE within the same reach.<br><br>
 
-Chosen letters are etched onto a leaded slip at the bottom of the glass. Completions for the word being spelled come from the device itself, with no network and one DELETE to undo. An optional server endpoint can add better ones; its key stays on the server, and the board falls back to its own list when it is not there.
+Chosen letters are etched onto a leaded slip at the bottom of the glass. Completions for the word being spelled always come from the device itself, with no network, and one DELETE takes off the last letter.
 
 </td>
 </tr>
@@ -126,7 +126,7 @@ Chosen letters are etched onto a leaded slip at the bottom of the glass. Complet
 <li><strong>Board tab</strong> → Levels 1 to 3, Mouse mode, Demo pointer, Pause for care, Acknowledge, Test sound, Start camera and Stop camera</li>
 <li><strong>Log tab</strong> → the session log, kept on the device for 24 hours, with Clear log</li>
 <li><strong>Print handover</strong> → a printed summary for the next shift; it says it is not a medical record</li>
-<li><strong>English, Français, Español</strong> → fixed tables, never machine-translated at run time, with the English shown beside a spelled word on request</li>
+<li><strong>English, Français, Español</strong> → fixed tables for every label, never machine-translated; the one exception is the English shown beside a spelled word when the nurse asks for it, which comes from a machine translation on the project's server when one is configured</li>
 </ul>
 
 </td>
@@ -150,13 +150,13 @@ Chosen letters are etched onto a leaded slip at the bottom of the glass. Complet
 <tr>
 <td>
 
-<strong>Every urgent word asks twice, and every pause says that selection is off.</strong> An alert never starts without a confirm. A camera that is blocked, missing, busy or lost gets its own calm message and its own fix, and the pointer the patient used before comes back.<br><br>
+<strong>Every urgent word asks twice, and every pause says that selection is off.</strong> An alert never starts without a confirm. A camera that is blocked, missing, busy or lost gets its own calm message and its own fix. When a camera that was asked for never turns on, the pointer the patient used before comes back.<br><br>
 
 <ul>
 <li><strong>Pause for care</strong> → "Paused for care. Selection is off. Resumes by itself at 03:22." (the clock time, never a countdown)</li>
 <li><strong>Before the camera starts</strong> → "The camera only follows head movement. Nothing is recorded or sent anywhere."</li>
 <li><strong>Offline</strong> → the app shell, the code and the face model are cached; the board reloads with no network</li>
-<li><strong>Proven in the source</strong> → scans of the code assert that no call which could record or upload exists</li>
+<li><strong>Proven in the source</strong> → scans of the code assert that no call which could record a picture or a screen exists anywhere, and that only one module can reach the network: the one that sends a nurse's text to the project's own server</li>
 </ul>
 
 </td>
@@ -202,7 +202,7 @@ npm run dev
 
 Open [http://localhost:5173/](http://localhost:5173/) or the deployed app at [https://planchette-navy.vercel.app/](https://planchette-navy.vercel.app/). Node 22.12 or later (22 or 24 LTS).
 
-No login and no account. After the page has loaded, nothing leaves the device: the face model is self-hosted in `public/models/`. The camera needs a secure page, and `localhost` and `https://` both count.
+No login and no account. After the page has loaded, nothing leaves the device on its own: the face model is self-hosted in `public/models/`, and no camera or head data ever leaves it. Two nurse actions can send text, and only text with names removed, to the project's own server: **Suggest options** for a question of the nurse's own, and the English of a spelled word. If the server is not there, **Suggest options** uses the board's own choices and the spelled word simply stays as spelled. The camera needs a secure page, and `localhost` and `https://` both count.
 
 ---
 ## 2. Try It Without a Camera
@@ -222,7 +222,7 @@ The first screen has two ways in, and each is one click: **Try it with your mous
 <tr>
 <td>
 
-<strong>The first screen, the sweep, and the board answering.</strong> The simulated patient's face is on the wake-up card, then in the locket at the centre of the board, between YES and NO, during the calibration sweep and for the rest of the session. It never leaves the screen and never covers a word.
+<strong>The first screen, the sweep, and the board answering.</strong> The simulated patient's face is on the wake-up card, then in the locket at the centre of the board, between YES and NO — through the calibration sweep, the board, a question and every step of a round of pain. It never covers a word. It steps away while a confirm offer, a pause, an alert or night mode is on the screen, and whenever a real camera is on.
 
 </td>
 </tr>
@@ -241,7 +241,7 @@ The first screen has two ways in, and each is one click: **Try it with your mous
 
 **Watch a simulated patient** starts the session of the patient `fatigue` on Level 1. Add `&level=1`, `2` or `3` to a link to choose the Level: [`/?ghost=fatigue&level=2`](http://localhost:5173/?ghost=fatigue&level=2).
 
-The wake-up card lifts by itself, the board calibrates on the patient in a sweep of about twenty seconds, and the patient then answers and speaks on the Level you chose: on Level 1 a nurse's questions and a check for pain, on Level 2 a need and a round of pain, on Level 3 a word spelled letter by letter and then SPEAK. On the first load the face takes a few seconds to compile; the card waits for it.
+The wake-up card lifts by itself, the board calibrates on the patient in a sweep of about sixteen seconds, and the patient then answers and speaks on the Level you chose: on Level 1 a nurse's questions and a check for pain, on Level 2 a need and a round of pain, on Level 3 a word spelled letter by letter and then SPEAK. On the first load the face takes a few seconds to compile; the card waits for it.
 
 <img src="docs/images/nurse-questions.gif" alt="Level 1: a nurse's question on the board, the head turning to NO and then to YES, and each answer written under the question" width="800" />
 
@@ -257,7 +257,7 @@ The pointer is smoothed against tremor before it is drawn, for a real patient as
 
 1. Open **Nurse menu** and press **Start camera**. Allow the camera when the browser asks.
 2. Press **Calibrate**. The patient rests, then turns right, left, up and down; each step ends by itself, and the board recommends a Level from what it measured.
-3. Press **Adjust camera** to see the camera's view while you move it. It hides again by itself.
+3. Press **Adjust camera** to see the camera's view while you move it, and press it again to hide it. The preview never shows on a pain or ask screen.
 
 **Stop camera** ends the camera in one click and keeps the calibration. Head tracking runs on the device with MediaPipe Face Landmarker, on the GPU with a CPU fallback.
 
@@ -275,14 +275,14 @@ PLANCHETTE is built spec by spec with Kiro's spec-driven workflow: the requireme
 | `task-gates.json` | before and after every task of a spec | blocks a task that would start on a red build; ends every task with `npm run check:task` (typecheck and every unit test) |
 | `safety-tests.json` | after a file is saved under `src/selection`, `src/board`, `src/pointer` or `src/sim` | `npm run test:safety` |
 | `copy-review.json` | after a file is saved under `src/copy` | asks the agent to review the changed words against `tone.md` and the wording rules of `clinical-context.md` |
-| `gitignore-guard.json` | after `.gitignore` is saved | checks that `.kiro/` is still in the repo, and undoes the line if it is not |
+| `gitignore-guard.json` | after `.gitignore` is saved | asks the agent to check that `.kiro/` is still in the repo, and to undo the line if it is not |
 | `pre-submit-audit.json` | when a prompt says "pre-submit audit" | `node scripts/audit.mjs` prints a PASS/FAIL checklist of the submission checks |
 
 ### **Steering Docs**
-Eight documents in `.kiro/steering/`. Four are always in the agent's context: `clinical-context.md` (the ICU bedside), `product.md`, `safety.md` (the safety rules in EARS form) and `structure.md`. Three follow the files being edited: `accessibility.md` for the board, the skins and every stylesheet; `tech.md` for the TypeScript and the simulator; `tone.md` for the copy, the docs and this README. `judge-criteria.md` is loaded by hand.
+Eight documents in `.kiro/steering/`. Four are always in the agent's context: `clinical-context.md` (the ICU bedside), `product.md`, `safety.md` (the safety rules in EARS form) and `structure.md`. Three follow the files being edited: `accessibility.md` for the board, the ask flow, the skins and every stylesheet; `tech.md` for the TypeScript and the simulator; `tone.md` for the copy, the docs and this README. `judge-criteria.md` is loaded by hand.
 
 ### **Agents**
-Five reviewer agents in `.kiro/agents/`, each with its own steering and its own permissions:
+Five agents in `.kiro/agents/`, each with its own steering and its own permissions:
 
 | Agent | What it does |
 |-------|--------------|
@@ -296,12 +296,12 @@ Five reviewer agents in `.kiro/agents/`, each with its own steering and its own 
 `.kiro/settings/mcp.json` names two servers: **Context7**, for up-to-date library reference, and **Playwright**, so an agent can open the running board and look at it.
 
 ### **Spec**
-Six specs in `.kiro/specs/`, one per slice. Each has `requirements.md`, `design.md`, `tasks.md` and a `reviews/` folder; the rules are dated amendments inside the requirements, so every change says when it was made and why.
+Six specs in `.kiro/specs/`, one per slice. Each has `requirements.md`, `design.md`, `tasks.md` and a `reviews/` folder. A change to a rule is written inside its requirement as an amendment that says what it was found on and why.
 
 | Spec | Slice |
 |------|-------|
 | `1-first-slice` | The board, dwell selection, the confirm step, speech, the session log, mouse mode |
-| `2-camera-calibration` | The camera, its five failure states, the calibration sweep and the Level it recommends |
+| `2-camera-calibration` | The camera and its five states, each with a fix; the calibration sweep and the Level it recommends |
 | `3-pain-ask-orientation-log` | The pain flow, Ask mode, the wake-up card and the handover print |
 | `4-night-language-ai-offline` | Night mode, three languages, on-device completions, the offline app |
 | `5-ghost-trial` | The simulated-patient trial against the real face tracker |
@@ -321,14 +321,14 @@ npm run test:safety   # the safety-relevant subset
 npm run e2e           # Playwright, in a real browser: the judge path, the offline reload, the camera paths
 npm run build         # typecheck, then the production bundle
 npm run contrast      # after a build: the contrast of what the page really paints, label by label
-npm run sweep         # the Dwell_Sweep: how long a dwell this patient needs
+npm run sweep         # the Dwell_Sweep: the simulated runs at each candidate dwell time, which chose the default
 npm run trial         # the simulated-patient trial (headed Chromium, about half an hour for 200 patients)
 ```
 
-The end-to-end suite drives the board in **mouse mode** first, then through the camera paths, so every flow is tested without a webcam attached.
+The end-to-end suite needs no webcam: it drives the board in **mouse mode** and through a simulated patient, then through the camera paths with the browser's fake camera, which carries no face, so those cover the permission, the refusal and a calibration run up to its prompts.
 | Check | On this build |
 |-------|---------------|
-| Unit and property tests | 121 files, 1,242 tests; 74 of the files carry fast-check properties. On a fresh clone 1,238 run; the other four, the costume's two motion rules, run when the dev server is up |
+| Unit and property tests | 122 files, 1,248 tests; 74 of the files carry fast-check properties. On a fresh clone 1,244 run; the other four, the costume's two motion rules, run when the dev server is up |
 | End-to-end | 41 tests in 10 files |
 | Painted contrast | 244 measurements, none below its floor |
 | The tracker gate | one plain drawn face at 60 cm, lightest, middle and darkest tone: the face found in every frame at rest, the error at rest under 0.3° |
@@ -342,22 +342,22 @@ The end-to-end suite drives the board in **mouse mode** first, then through the 
 
 *Twenty-four of the 200 drawn patients: ten skin tones, four kinds of light, glasses, and a breathing tube, a cannula or a feeding tube.*
 
-**What the trial shows first is the safety design working under stress:** across 2,400 simulated calls the board raised **zero false alarms** and started **zero alerts without a confirm**, and 30-minute rest runs stayed at near-zero accidental selections. Then it measured where a call is slow, found two causes, fixed both, and this rerun is the measurement:
+**What the trial shows first is the safety design working under stress:** across every run, including 2,400 simulated calls for help, the board raised **zero false alarms** and started **zero alerts without a confirm**, and in the 30-minute rest runs the pointer selected something at rest 0.74 times an hour, against a target of 0. Then it measured where a call is slow, found two causes, fixed both, and this rerun is the measurement:
 
 | What was measured | Result |
 |---|---|
-| False alarms, over 2,400 calls | **0** (the first run had 1, seed 74 — fixed and measured) |
+| False alarms, across every run | **0** (the run before the fixes had 1, seed 74 — fixed and measured) |
 | Alerts started without a confirm | **0** |
-| Calls for help that raised an alert within 60 s | **14.6%** of 2,400 (12 per patient, 4 on each Level); **11.2%** on the first run |
-| First-try calls with the face found in every frame | alert in **3.8 s** (seed 6 at minute zero — 0 of 12 on the first run, 12 of 12 now) |
+| Calls for help that raised an alert within 60 s | **14.6%** of 2,400 (12 per patient, 4 on each Level); **11.2%** on the run before the two fixes, whose report this rerun replaced |
+| One patient the tracker saw in every frame (seed 6) | its first call at minute zero raised the alert in **3.7 s** on the first try, on each Level; its nine later calls took 5 or 6 tries and came in at 34 to 42 s. Before the fixes: 0 of 12 calls; now 12 of 12 |
 | The Level the board recommended, against the highest Level the patient could really use | too high for 200 of 200 patients (the reach bar is 90%; the best any seen patient reached is 89.7%) |
-| Patients the tracker could not see (face found in under half the frames) | 87 of 200 — their calls cannot complete, and they are part of the 14.6%; the map below says exactly who |
+| Patients the tracker could not see (face found in under half the frames) | 87 of 200 — their calls cannot complete, and they are part of the 14.6%; the report breaks them down by skin tone, light and distance |
 | Face found, skin tone 8 (the second darkest) against the median tone | 27.7% against 59.2% |
 | Face found under a lamp or a night-light, against daylight | 40.8% and 41.9%, against 73.8% |
 | Face found with the camera 90 to 120 cm away, against 40 to 60 cm | 26.8% against 78.7% |
 
-The calls are counted in long runs (10 and 30 minutes) that use a faster model of the tracker, built from each patient's own measured error; that model matched the full camera run on 176 of 200 patients, and mispredicted 13 of 600 draws (2.2%), a shade above its own 2% limit. The 2,400 calls include those of the 87 patients the tracker could not see.
-Why were calls slow on the first run? Two causes, both found and fixed, and this rerun is the measurement. First, the tracker reads a turned face as slightly rolled: aiming CALL turns the head about 16 degrees, which dragged the reading roll past the 3-degree held-roll guard mid-call, and the board paused selection with the call half-made. The sweep now measures that cross-talk — degrees of roll per degree of yaw — and the pointer takes it off, the way the neutral takes the resting roll off. Second, the simulated patient aimed once and never corrected: the reading wanders a little over seconds, a frozen aim sat at the target's rim, and the patient's own tremor kept breaking the dwell there. The trial's patient now watches the pointer and steers onto the target, as a person at the board does. Seed 6 — the face the tracker found in every frame, in daylight at 54 cm — now raises the alert on all 12 calls, first try at minute zero.
+The calls are attempted in a long run on every Level, at minutes 0, 10, 20 and 30 as the patient tires, each try given up to 60 s. That run does not see the camera: it uses a faster model of the tracker, built from each patient's own measured error. Checked against the camera run, a majority of the model's replicates agreed with the camera's outcome on 176 of 200 patients, and it mispredicted 12 of 600 draws (2.0%), exactly at its own 2% limit. The 2,400 calls include those of the 87 patients the tracker could not see.
+Why were calls slow before the fixes? Two causes, both found and fixed, and this rerun is the measurement. First, the tracker reads a turned face as slightly rolled: aiming CALL turns the head about 16 degrees, which dragged the reading roll past the 3-degree held-roll guard mid-call, and the board paused selection with the call half-made. The sweep now measures that cross-talk — degrees of roll per degree of yaw — and the pointer takes it off, the way the neutral takes the resting roll off. Second, the simulated patient aimed once and never corrected: the reading wanders a little over seconds, a frozen aim sat at the target's rim, and the patient's own tremor kept breaking the dwell there. The trial's patient now watches the pointer and steers onto the target, as a person at the board does. Seed 6 — the face the tracker found in every frame, in daylight at 54 cm — now raises the alert on all 12 calls, first try at minute zero.
 One cause has been narrowed to the edge of what safety proves, and the rest is a recorded design decision: on the drawn faces the tracker's roll reading wanders by several degrees over seconds, and where it crosses the held-roll guard during a two-second hold, the board pauses with a call in progress and closes any open offer. The guard has already moved from 3 to 3.5 degrees — the highest value Property 32 proves safe (4.5 and 4 degrees both fail the property: the roll couples into the pointer's position, and a slow-enough ramp dwells on a target before a higher gate engages). Above that, the guard is load-bearing — a genuinely held roll is a care signal, and Property 32 rejected loosening it because a slow roll can walk the pointer onto a target — so the next step is a design decision with the nurse's review behind it, not a tuning change; the measured options are in [`docs/evidence/counterexamples.md`](docs/evidence/counterexamples.md).
 
 What the trial does not show: the faces are drawn, not real; the ranges of head movement, light and camera are assumptions; the simulated patient steers by a fixed rule once the pointer is near the target and always tries again; and no real patient took part.
@@ -371,7 +371,7 @@ npm run build
 
 `dist/` is a static site. Put it on any static host. A service worker caches the app shell, the code and the face model, so the board reloads and runs with no network.
 
-The optional completion endpoint in `api/suggest.ts` is a Vercel serverless function. Its key comes from the server's environment only; with no key configured, the board uses its own on-device completions.
+`api/suggest.ts` is an optional Vercel serverless function. It answers the two text requests described under Setup: answer options for a question of the nurse's own, and the English of a spelled word. Its key comes from the server's environment only. With no key configured, or with no server at all, **Suggest options** falls back to the board's own choices and nothing else changes; the English beside a spelled word appears only when a key is configured.
 
 ---
 
@@ -383,7 +383,7 @@ The optional completion endpoint in `api/suggest.ts` is a Vercel serverless func
 | `?ghost=<name>` | A simulated patient steers; one of the six names above |
 | `?mouse=1` | The mouse steers (it wins over `?ghost=`) |
 | `?night=1` | A demo session starts in Night mode |
-| `?trial=<seed>` | Replays one patient of the trial, on that patient's saved trace |
+| `?trial=<seed>` | Replays one patient of the trial from its saved head movements, where they are saved; for another seed the board says there are none |
 | `?skin=ward` `?skin=candlelight` | Accepted and ignored: the Breathing Window is the one skin |
 
 ---
