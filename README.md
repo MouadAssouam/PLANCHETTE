@@ -17,7 +17,7 @@ The patient turns their head, and the planchette — the board's pointer — fol
 ---
 ## What is on the board
 
-### 1. Level 1: two words that call for help ✅
+### 1. Level 1: two words that call for help
 
 <table>
 <tr>
@@ -135,7 +135,7 @@ Chosen letters are etched onto a leaded slip at the bottom of the glass. Complet
 
 ---
 
-### 5. Made for the bedside 🛡️
+### 5. Made for the bedside
 
 <table>
 <tr>
